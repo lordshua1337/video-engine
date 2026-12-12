@@ -85,6 +85,9 @@ with tempfile.TemporaryDirectory(prefix="video-engine-worker-test-") as local:
     try:
         worker = start()
         request("/health", authenticate=False, expected=401)
+        client = json.loads(subprocess.check_output([engine, "remote", base.removesuffix("/v1"),
+                                                     credential, "get", "/v1/capabilities"]))
+        assert "render.artifact" in client
         assert request("/projects/" + identity)["revision"] == revision
         request("/projects", {"name": "Outside the scope"}, expected=403)
         request("/projects/" + str(uuid.uuid4()), expected=404)
@@ -112,6 +115,10 @@ with tempfile.TemporaryDirectory(prefix="video-engine-worker-test-") as local:
         worker = start()
         result, headers = request("/jobs/" + key + "/artifact", raw=True)
         assert hashlib.sha256(result).hexdigest() == headers["X-Artifact-SHA256"] == status["receipt"]["artifactSHA256"]
+        delivered = root / "operator-delivery.mp4"
+        client_result = json.loads(subprocess.check_output([engine, "remote", base.removesuffix("/v1"), credential,
+                                                            "download", key, delivered]))
+        assert hashlib.sha256(delivered.read_bytes()).hexdigest() == client_result["sha256"] == status["receipt"]["artifactSHA256"]
         assert request("/jobs/" + waiting)["state"] == "canceled"
         new = secrets.token_hex(32)
         credential.write_text(new + "\n")

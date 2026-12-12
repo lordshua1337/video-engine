@@ -1,5 +1,7 @@
 import AppKit
-import AVKit
+import AVFoundation
+import CoreImage
+import CoreVideo
 import EngineCore
 import SwiftUI
 
@@ -40,6 +42,7 @@ final class Editor: ObservableObject {
     @Published var rendering = false
     @Published var progress = 0.0
     @Published var previewURL: URL?
+    @Published var previewFrame: CGImage?
     @Published var sourcePreview = false
     @Published var sourceName: String?
     @Published var previewRevision: Int64?
@@ -60,17 +63,24 @@ final class Editor: ObservableObject {
     private var control: RenderControl?
     private var seekOrigin = 0
     private var timeObserver: Any?
+    private var pictureOutput: AVPlayerItemVideoOutput?
+    private var frameIdentity = UUID()
+    private var imageGenerator: AVAssetImageGenerator?
+    private let frameContext = CIContext(options: [.cacheIntermediates: false])
     private var scratch: URL {
         URL.temporaryDirectory.appendingPathComponent("video-engine-studio", isDirectory: true)
     }
 
     init() {
-        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 20), queue: .main) {
+        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 30), queue: .main) {
             [weak self] time in
             Task { @MainActor in
-                guard let self, !self.sourcePreview, self.player.rate != 0,
-                      let sequence = self.sequence, time.seconds.isFinite else { return }
-                self.frame = min(sequence.duration, self.seekOrigin + Int((time.seconds * sequence.rate.value).rounded(.down)))
+                guard let self else { return }
+                self.displayFrame(at: time, force: false)
+                if !self.sourcePreview, self.player.rate != 0,
+                   let sequence = self.sequence, time.seconds.isFinite {
+                    self.frame = min(sequence.duration, self.seekOrigin + Int((time.seconds * sequence.rate.value).rounded(.down)))
+                }
             }
         }
         if let path = ProcessInfo.processInfo.environment["VIDEO_ENGINE_PROJECT"] {
@@ -119,8 +129,8 @@ final class Editor: ObservableObject {
     func open(_ url: URL) {
         do {
             let loaded = try Store(url).read()
-            player.replaceCurrentItem(with: nil)
-            previewURL = nil; previewRevision = nil; sourcePreview = false
+            clearPreview()
+            previewRevision = nil; sourcePreview = false
             frame = 0; selected = nil; sequenceID = nil
             projectURL = url
             set(loaded)
@@ -223,10 +233,9 @@ final class Editor: ObservableObject {
         sequenceID = id
         selected = nil
         frame = 0
-        previewURL = nil
+        clearPreview()
         sourcePreview = false
         previewRevision = nil
-        player.replaceCurrentItem(with: nil)
         status = sequence?.name ?? "Select a sequence"
     }
 
@@ -286,7 +295,15 @@ final class Editor: ObservableObject {
         frame = min(sequence.duration, max(0, position))
         if previewURL != nil, !sourcePreview {
             let seconds = max(0, sequence.rate.seconds(frame - seekOrigin))
-            player.seek(to: CMTime(seconds: seconds, preferredTimescale: 600_000), toleranceBefore: .zero, toleranceAfter: .zero)
+            let time = CMTime(seconds: seconds, preferredTimescale: 600_000)
+            let identity = frameIdentity
+            player.seek(to: time, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
+                Task { @MainActor in
+                    guard finished, let self, self.frameIdentity == identity else { return }
+                    self.displayFrame(at: time, force: true)
+                    if self.player.rate == 0 { self.stillFrame(at: time) }
+                }
+            }
         }
     }
 
@@ -296,8 +313,53 @@ final class Editor: ObservableObject {
     }
 
     func loadVideo(_ path: URL) {
+        clearPreview()
         previewURL = path
-        player.replaceCurrentItem(with: AVPlayerItem(url: path))
+        let asset = AVURLAsset(url: path)
+        let output = AVPlayerItemVideoOutput(pixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+        ])
+        let item = AVPlayerItem(asset: asset)
+        item.add(output)
+        pictureOutput = output
+        player.replaceCurrentItem(with: item)
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: 1280, height: 1280)
+        generator.requestedTimeToleranceBefore = .zero
+        generator.requestedTimeToleranceAfter = .zero
+        imageGenerator = generator
+        stillFrame(at: .zero)
+    }
+
+    private func clearPreview() {
+        frameIdentity = UUID()
+        imageGenerator?.cancelAllCGImageGeneration()
+        imageGenerator = nil
+        pictureOutput = nil
+        player.replaceCurrentItem(with: nil)
+        previewURL = nil
+        previewFrame = nil
+    }
+
+    private func displayFrame(at time: CMTime, force: Bool) {
+        guard let pictureOutput, time.isNumeric, force || pictureOutput.hasNewPixelBuffer(forItemTime: time),
+              let buffer = pictureOutput.copyPixelBuffer(forItemTime: time, itemTimeForDisplay: nil) else { return }
+        let image = CIImage(cvPixelBuffer: buffer)
+        previewFrame = frameContext.createCGImage(image, from: image.extent)
+    }
+
+    private func stillFrame(at time: CMTime) {
+        guard let imageGenerator else { return }
+        imageGenerator.cancelAllCGImageGeneration()
+        let identity = UUID()
+        frameIdentity = identity
+        imageGenerator.generateCGImageAsynchronously(for: time) { [weak self] image, _, _ in
+            Task { @MainActor in
+                guard let self, self.frameIdentity == identity, self.player.rate == 0, let image else { return }
+                self.previewFrame = image
+            }
+        }
     }
 
     func render(export: Bool) {

@@ -946,7 +946,7 @@
       "acceptance": "Verify idle action pending and outcome at known cue times",
       "status": "partial",
       "evidence": [
-        "Rendered states from the supplied refund simulation; arbitrary authored cue binding remains open"
+        "9-second supplied local test rendered 225 frames. Early and late frames show request, blocked payment, handoff, and $0 awaiting review. Custom cue authoring needs wider tests."
       ]
     },
     {
@@ -1752,7 +1752,7 @@
       "acceptance": "Perform equivalent UI and CLI edits and compare project output",
       "status": "partial",
       "evidence": [
-        "Desktop and CLI share commands and graph; direct corresponding UI playback test remains open"
+        "Native QA window opened the fixture, played revision 6, added a timeline marker as revision 7, and restored revision 6 via Undo. CLI edits share the same transaction path. Same edit output equivalence is still open."
       ]
     },
     {
@@ -1910,7 +1910,7 @@
       "acceptance": "Install on a fresh target and complete an actual production",
       "status": "partial",
       "evidence": [
-        "Ad-hoc signed build and native app packaging on development Mac; proof on a clean Mac Studio remains open"
+        "Ad-hoc signed app built on development Mac. Native preview, playhead advancement, marker edit, and undo exercised in an isolated QA build. A 54.96-second CLI production delivered both decoded test files. Clean Studio enrollment and run remain open."
       ]
     }
   ]

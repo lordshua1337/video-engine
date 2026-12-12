@@ -9,6 +9,13 @@ A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and r
 - Use the supplied B-Roll Studio archive as an explicit local dependency. Install the pinned adapter with `npm ci --prefix Adapters/Broll`. Store the actual supplied archive in private project storage. Set `VIDEO_ENGINE_BROLL_RUNNER` to the absolute adapter entry and `VIDEO_ENGINE_BROLL_ARCHIVE` to the approved ZIP path. Render a JSON scene from the archive and verify decoded frame count and visible state changes.
 - Use the exact binary and actual runtime surface when testing ownership, concurrency, rendering, playback, and cancellation. Current checks use purpose-built synthetic assets and the supplied labeled screen simulation. They use zero HeyGen credits.
 
+## Observed milestone proof
+
+- The first native preview exposed a crash after the export had already succeeded. The revised AVFoundation frame view was exercised in the ad-hoc signed QA build. Open Test Project rendered 350 frames, the native playhead advanced, Add Marker committed a new revision, and Undo restored the reviewed preview revision.
+- The revised supplied refund scene rendered a nine-second 1080×1080 ProRes plate that decoded to 225 frames. The late frame showed the request blocked, routed to Ops, and zero paid while awaiting review.
+- A separate end-to-end synthetic narration fixture produced editable landscape and portrait sequences using the actual B-roll plate. Each 54.96-second preview decoded to 1,374 frames. It used local scratch narration. This establishes the tested assembly path and is not the planned 60–90-second creative acceptance piece.
+- The authenticated loopback run verified project scope, replay, queued cancellation, conflict, restart, artifact hashes, and token rotation. The Mac Studio's SSH port responded over Tailscale, but the available login was denied. The live target worker is pending.
+
 ## Evidence levels
 
 | State | Required evidence |

@@ -1,4 +1,4 @@
-import AVKit
+import AVFoundation
 import EngineCore
 import SwiftUI
 
@@ -194,9 +194,19 @@ struct Workspace: View {
             }
             .padding(.horizontal, 14).frame(height: 36)
             Group {
-                if editor.previewURL != nil {
-                    VideoPlayer(player: editor.player)
-                        .clipShape(.rect(cornerRadius: 4))
+                if let frame = editor.previewFrame {
+                    Image(decorative: frame, scale: 1)
+                        .resizable().interpolation(.high).scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .accessibilityLabel("Rendered preview")
+                } else if editor.previewURL != nil {
+                    VStack(spacing: 10) {
+                        Image(systemName: editor.sourcePreview ? "waveform" : "play.rectangle")
+                            .font(.system(size: 27, weight: .light))
+                        Text(editor.sourcePreview ? (editor.sourceName ?? "Source") : "Loading preview")
+                            .font(.caption)
+                    }.foregroundStyle(.secondary)
+                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     VStack(spacing: 12) {
                         Image(systemName: "rectangle.inset.filled.and.person.filled")
