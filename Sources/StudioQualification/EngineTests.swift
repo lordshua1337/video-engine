@@ -210,6 +210,53 @@ final class EngineTests {
         XCTAssertThrowsError(try renderer.render(request, snapshot: snapshot, store: project, to: second))
     }
 
+    func testMotionChannelsRenderOnSourceFrameClock() throws {
+        let root = try temporary()
+        let directory = root.appendingPathComponent("project")
+        let snapshot = try Fixtures.create(at: directory)
+        let store = try Store(directory)
+        let shot = snapshot.project.sequences[0]
+        var inactive = shot.tracks[0]
+        inactive.enabled = false
+        var screen = shot.clips.first { $0.track == shot.tracks[1].id }!
+        screen.appearance.frame = Rect(0, 0, 0.25, 1)
+        let translate = MotionChannel(.offsetX, points: [
+            MotionPoint(0, 0, curve: .hold), MotionPoint(290, 0, curve: .smooth), MotionPoint(309, 0.75)
+        ])
+        let opacity = MotionChannel(.opacity, points: [
+            MotionPoint(0, 1, curve: .hold), MotionPoint(310, 1, curve: .linear), MotionPoint(319, 0)
+        ])
+        XCTAssertEqual(translate.sample(at: 280), 0)
+        XCTAssertEqual(translate.sample(at: 299.5), 0.375)
+        XCTAssertEqual(translate.sample(at: 330), 0.75)
+        let revision = try store.apply([.updateTrack(shot.id, inactive), .replace(shot.id, screen),
+                                         .setMotion(shot.id, screen.id, [translate, opacity])],
+                                        base: snapshot.revision, label: "Animate test layer")
+        let output = root.appendingPathComponent("motion.mp4")
+        let receipt = try Renderer(scratch: root.appendingPathComponent("cache")).render(
+            RenderRequest(sequence: shot.id, from: 280, to: 330, proxy: true),
+            snapshot: revision, store: store, to: output)
+        XCTAssertEqual(receipt.decodedFrames, 50)
+
+        func column(at x: Int, seconds: Double) throws -> Double {
+            let sample = try MediaTools.run("ffmpeg", ["-v", "error", "-ss", String(seconds), "-i", output.path,
+                "-frames:v", "1", "-vf", "crop=24:120:\(x):210,format=gray", "-f", "rawvideo", "pipe:1"])
+            guard !sample.isEmpty else { throw StudioError.io("No decoded pixels at the motion probe.") }
+            return Double(sample.reduce(0) { $0 + Int($1) }) / Double(sample.count)
+        }
+
+        let leftBefore = try column(at: 75, seconds: 0.2)
+        let rightBefore = try column(at: 790, seconds: 0.2)
+        let rightArrived = try column(at: 790, seconds: 1.20)
+        let rightFaded = try column(at: 790, seconds: 1.92)
+        XCTAssertTrue(leftBefore - rightBefore > 15)
+        XCTAssertTrue(rightArrived - rightBefore > 15)
+        XCTAssertTrue(abs(rightFaded - rightBefore) < 6)
+        XCTAssertThrowsError(try store.apply([.setMotion(shot.id, screen.id, [
+            MotionChannel(.opacity, points: [MotionPoint(0, 2)])
+        ])], base: revision.revision, label: "Reject illegal opacity"))
+    }
+
     func testCancelDoesNotDeliverAnArtifact() throws {
         let root = try temporary()
         let location = root.appendingPathComponent("project")
@@ -238,6 +285,7 @@ struct Qualification {
             checks.run("Phrase search and source-anchored captions", checks.testPhraseSearchAndSourceAnchoredCaptions),
             checks.run("B-roll JSON round-trip", checks.testBrollScenePersistsOriginalJSON),
             checks.run("Dual render, cache, and portable project", checks.testFixturePackageAndRenderWithCache),
+            checks.run("Motion curves and decoded frame placement", checks.testMotionChannelsRenderOnSourceFrameClock),
             checks.run("Canceled render creates no delivery", checks.testCancelDoesNotDeliverAnArtifact),
         ]
         print("\(results.filter { $0 }.count)/\(results.count) checks passed")

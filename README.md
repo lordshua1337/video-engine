@@ -35,7 +35,7 @@ Use a fresh path for each output. `edit` accepts a JSON array of revision-checke
 ]
 ```
 
-Run it with `video-engine edit PROJECT BASE edit.json --label "Set production notes"`. The Swift types in `EngineCore` define the other command bodies and validate references, edits, and timing. Assets are hashed on import and checked on render. Current output is H.264/AAC with the selected canvas, frame rate, and a decoded-frame and sync receipt. The signal analysis command reports black and silent intervals. The separate local speech adapter can find spoken phrases and turn selected dialogue into editable caption clips. It works with an explicitly configured, trusted Whisper CLI and model. Segment timings come from the model; line breaks within each segment use proportional timing and remain editable.
+Run it with `video-engine edit PROJECT BASE edit.json --label "Set production notes"`. Use `setMotion` with editable, clip-relative X, Y, and opacity points to create a reveal or move. Point curves are hold, linear, or smooth. The Swift types in `EngineCore` define the other command bodies and validate references, edits, and timing. Assets are hashed on import and checked on render. Current output is H.264/AAC with the selected canvas, frame rate, and a decoded-frame and sync receipt. The signal analysis command reports black and silent intervals. The separate local speech adapter can find spoken phrases and turn selected dialogue into editable caption clips. It works with an explicitly configured, trusted Whisper CLI and model. Segment timings come from the model; line breaks within each segment use proportional timing and remain editable.
 
 ```sh
 video-engine transcribe INPUT.wav /path/to/whisper-cli /path/to/model.bin /private/tmp/transcript.json

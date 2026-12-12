@@ -10,6 +10,7 @@ public enum Edit: Codable {
     case updateTrack(UUID, Track)
     case insert(UUID, Clip)
     case replace(UUID, Clip)
+    case setMotion(UUID, UUID, [MotionChannel])
     case remove(UUID, UUID)
     case split(UUID, UUID, Int, UUID)
     case rippleDelete(UUID, Int, Int)
@@ -57,6 +58,12 @@ public enum Edit: Codable {
                 try unlocked(clip.track, in: sequence)
                 sequence.clips[index] = clip
             }
+        case let .setMotion(id, clip, channels):
+            try mutate(id, in: &project) { sequence in
+                let index = try clipIndex(clip, in: sequence)
+                try unlocked(sequence.clips[index].track, in: sequence)
+                sequence.clips[index].motion = channels.isEmpty ? nil : channels
+            }
         case let .remove(id, clip):
             try mutate(id, in: &project) { sequence in
                 let index = try clipIndex(clip, in: sequence)
@@ -82,6 +89,9 @@ public enum Edit: Codable {
                     try unlocked(item.track, in: sequence)
                     let leftDuration = frame - item.start
                     let rightDuration = item.end - frame
+                    guard item.motion?.isEmpty != false else {
+                        throw StudioError.invalid("A split across animated layers requires a motion-aware split. Remove the animation or use separate layers.")
+                    }
                     guard item.appearance.fadeIn <= leftDuration, item.appearance.fadeOut <= rightDuration else {
                         throw StudioError.invalid("The split crosses a fade. Move the split or revise the fade first.")
                     }

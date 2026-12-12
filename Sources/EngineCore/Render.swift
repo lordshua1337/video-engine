@@ -40,7 +40,7 @@ private struct Segment: Codable {
 }
 
 public struct Renderer {
-    private static let version = "video-engine-0.1.0"
+    private static let version = "video-engine-0.1.0-motion-1"
     public let scratch: URL
     public init(scratch: URL) { self.scratch = scratch }
 
@@ -272,12 +272,17 @@ extension Renderer {
                 ",eq=brightness=\(number(appearance.brightness)):contrast=\(number(appearance.contrast)):saturation=\(number(appearance.saturation))"
             let alpha = gainExpression(inFrames: appearance.fadeIn, outFrames: appearance.fadeOut,
                                        length: clip.duration, offset: clipOffset, variable: "N")
-            let effect = appearance.opacity == 1 && appearance.fadeIn == 0 && appearance.fadeOut == 0 ? "" :
-                ",geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*\(number(appearance.opacity))*\(alpha)'"
+            let timeInClip = "(N+\(clipOffset))"
+            let motionOpacity = clip.motion?.first { $0.property == .opacity }?.ffmpegExpression(at: timeInClip)
+            let effect = appearance.opacity == 1 && appearance.fadeIn == 0 && appearance.fadeOut == 0 && motionOpacity == nil ? "" :
+                ",geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*\(number(appearance.opacity))*\(alpha)*(\(motionOpacity ?? "1"))'"
+            let motionFrame = "(t*\(number(rate.value))+\(start - clip.start))"
+            let motionX = clip.motion?.first { $0.property == .offsetX }?.ffmpegExpression(at: motionFrame) ?? "0"
+            let motionY = clip.motion?.first { $0.property == .offsetY }?.ffmpegExpression(at: motionFrame) ?? "0"
             let plate = "[v\(input)]"
             let trackEnd = "[layer\(input)]"
             filters.append("[\(input):v:0]setpts=(PTS-STARTPTS)/\(number(clip.playbackRate)),fps=\(rate.expression),trim=end_frame=\(span),scale=trunc(iw*sar/2)*2:ih,setsar=1,crop=iw*\(number(crop.width)):ih*\(number(crop.height)):iw*\(number(crop.x)):ih*\(number(crop.y))\(color),format=rgba,\(scaling)\(effect),setpts=PTS-STARTPTS+\(localOffset)\(plate)")
-            filters.append("\(videoOutput)\(plate)overlay=x=\(x):y=\(y):enable='gte(t,\(number(rate.seconds(localOffset) - 0.25 / rate.value)))*lt(t,\(number(rate.seconds(localOffset + span) - 0.25 / rate.value)))':eof_action=pass:repeatlast=0:format=yuv444\(trackEnd)")
+            filters.append("\(videoOutput)\(plate)overlay=x='\(x)+\(canvas.width)*(\(motionX))':y='\(y)+\(canvas.height)*(\(motionY))':enable='gte(t,\(number(rate.seconds(localOffset) - 0.25 / rate.value)))*lt(t,\(number(rate.seconds(localOffset + span) - 0.25 / rate.value)))':eof_action=pass:repeatlast=0:format=yuv444\(trackEnd)")
             videoOutput = trackEnd
         }
         filters.append("\(videoOutput)format=yuv420p[outv]")

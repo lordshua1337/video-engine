@@ -691,15 +691,19 @@
       "id": "J01",
       "name": "Property keyframes",
       "acceptance": "Sample a keyframed property in preview and export",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "Three editable motion properties (X, Y, opacity) use the clip-local frame clock. A decoded-pixel fixture verified motion and opacity across a subrange."
+      ]
     },
     {
       "id": "J02",
       "name": "Curve and easing editor",
       "acceptance": "Match authored curve and exact boundary values",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "Hold, linear, and smooth interpolation are exposed as typed points. Numeric curve and decoded motion checks passed. Freeform curve editing remains open."
+      ]
     },
     {
       "id": "J03",

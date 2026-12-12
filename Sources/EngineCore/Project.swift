@@ -136,13 +136,14 @@ public struct Clip: Codable, Equatable, Identifiable {
     public var gain: Double
     public var appearance: Appearance
     public var link: UUID?
+    public var motion: [MotionChannel]?
 
     public init(id: UUID = UUID(), track: UUID, asset: String? = nil, text: String? = nil,
                 start: Int, duration: Int, source: Double = 0, playbackRate: Double = 1,
-                gain: Double = 1, appearance: Appearance = Appearance(), link: UUID? = nil) {
+                gain: Double = 1, appearance: Appearance = Appearance(), link: UUID? = nil, motion: [MotionChannel]? = nil) {
         self.id = id; self.track = track; self.asset = asset; self.text = text
         self.start = start; self.duration = duration; self.source = source
-        self.playbackRate = playbackRate; self.gain = gain; self.appearance = appearance; self.link = link
+        self.playbackRate = playbackRate; self.gain = gain; self.appearance = appearance; self.link = link; self.motion = motion
     }
 
     public var end: Int { start + duration }
@@ -231,6 +232,12 @@ public struct Project: Codable, Equatable {
                       clip.source.isFinite, clip.source >= 0, (0.125...8).contains(clip.playbackRate),
                       (0...4).contains(clip.gain), clip.appearance.valid(duration: clip.duration) else {
                     throw StudioError.invalid("A clip has invalid timing or controls.")
+                }
+                if let motion = clip.motion, !motion.isEmpty {
+                    guard track.role != .audio, Set(motion.map(\.property)).count == motion.count,
+                          motion.allSatisfy({ $0.validate(duration: clip.duration) }) else {
+                        throw StudioError.invalid("A clip's motion must use distinct channels and ordered normalized keyframes.")
+                    }
                 }
                 if track.role == .caption {
                     guard let title = clip.text, !title.isEmpty, title.utf8.count <= 4096, clip.asset == nil else {
