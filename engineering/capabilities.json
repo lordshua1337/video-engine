@@ -1566,8 +1566,10 @@
       "id": "U08",
       "name": "External editorial handoff",
       "acceptance": "Open the handoff in an independent editor and reconcile gaps",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "OpenTimelineIO 0.18.1 validated relocated media, fractional rate, trims, overlapping audio lanes, and markers. SRT and media hashes checked. Third-party editor acceptance remains open."
+      ]
     },
     {
       "id": "U09",

@@ -11,6 +11,7 @@ A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and r
 
 - Run `scripts/qualify-speech.py ENGINE WHISPER_CLI MODEL` to process a synthetic local read from audio through transcription, phrase search, editable caption creation, and video output. The current qualification uses whisper.cpp v1.7.6 CPU mode and tiny.en. The recorded model SHA-256 is `921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f`.
 - Run `scripts/stress-fixture.py ENGINE DESTINATION --seconds 90` for a multitrack endurance run. The script supports `--seconds 5400 --full` for target-machine exercises. A repeated technical fixture alone is insufficient for the full production gate.
+- Run `python scripts/qualify-handoff.py ENGINE` in an environment with OpenTimelineIO 0.18.1 installed. It moves the output package and independently reads its editorial timing and relative media links. The official Apple Silicon CPython 3.11 wheel passed. The locally compiled CPython 3.14 extension failed on its own empty-timeline control.
 
 ## Observed milestone proof
 
@@ -21,6 +22,7 @@ A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and r
 - Local whisper.cpp v1.7.6 inferred a timed transcript for scratch speech. The checked spoken phrase resolved to the right segment, linked caption clips started at the selected audio position, and the fixture with captions rendered and decoded.
 - A distinct 90-second software proxy stress fixture exercised eight video and eight audio tracks across nine chapters. It decoded 2,250 frames, accounted for 4,320,000 audio samples, and rendered in 38.3 seconds on the development Mac. This is separate from feature-length and live Studio qualification.
 - The authenticated loopback run verified project scope, replay, queued cancellation, conflict, restart, artifact hashes, and token rotation. The Mac Studio's SSH port responded over Tailscale, but the available login was denied. The live target worker is pending.
+- The official OpenTimelineIO library read a relocated handoff at 30000/1001, including source trims, two audio lanes for overlapping clips, gaps, markers, captions, and three hashed media copies. An existing destination was preserved and an unbaked retime produced a clear rejection with no partial output. Import into a third-party editor remains open.
 
 ## Evidence levels
 

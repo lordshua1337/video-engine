@@ -15,6 +15,8 @@ Video Engine is a clean-sheet production system operated by an agent under the u
 
 The local speech adapter takes an explicit executable and model, decodes one source range to mono PCM, and stores the timecoded transcript with source, binary and model hashes. Search can cross segment boundaries. Creating caption edits validates the transcript's source, maps intervals through the chosen audio clip's source in-point, speed, and timeline position, and commits through the same revision-checked commands as manual captions.
 
+The editorial handoff writes an OpenTimelineIO timeline with a selected revision, frame-rate and canvas metadata, audio lanes, and sequence markers. It stages relative media references, copies each source once, and verifies each copy against the project asset hash. The package is moved into place after assembly. The native project retains the authoritative visual and audio effects. The handoff stores their edit parameters as metadata and rejects unbaked retimes.
+
 ## Full architecture to build
 
 Keep our own project graph and operator contract. Add shared real-time evaluation and matching proof renders with native Metal, qualified AVFoundation/VideoToolbox paths and explicit FFmpeg format adapters. Preserve rational frame and sample clocks. Add per-node dependency hashes, project format versioning, undoable graph editing, declared media and color boundaries, and sample-timed audio buses. Add OpenColorIO for color, OpenTimelineIO for editorial interchange, and qualified isolated external shot workers.

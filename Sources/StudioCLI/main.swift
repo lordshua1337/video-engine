@@ -53,6 +53,7 @@ func runStudioCLI() async throws {
         undo PROJECT BASE
         redo PROJECT BASE
         package PROJECT DESTINATION [--revision NUMBER]
+        editorial-handoff PROJECT SEQUENCE DESTINATION [--revision NUMBER]
         captions PROJECT SEQUENCE DESTINATION.srt
         analyze MEDIA
         transcribe MEDIA WHISPER_CLI MODEL DESTINATION.json [--language en]
@@ -100,6 +101,14 @@ func runStudioCLI() async throws {
         let snapshot = try store.read(revision: revision)
         try Packages.write(store: store, snapshot: snapshot, destination: input.url(2, "package destination"))
         try emit(snapshot)
+    case "editorial-handoff":
+        let store = try input.store()
+        let revision = try input.option("--revision").map { Int64(try input.int($0)) }
+        let snapshot = try store.read(revision: revision)
+        let sequence = try select(input.at(2, "sequence"), from: snapshot)
+        let destination = try input.url(3, "editorial handoff directory")
+        try EditorialHandoff.write(store: store, snapshot: snapshot, sequence: sequence, destination: destination)
+        try emit(["output": destination.path, "revision": String(snapshot.revision), "sequence": sequence.id.uuidString])
     case "captions-from":
         let store = try input.store()
         let current = try store.read()

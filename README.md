@@ -25,6 +25,7 @@ video-engine render /private/tmp/example.videoengine 'Portrait sequence' /privat
 video-engine captions /private/tmp/example.videoengine 'Main sequence' /private/tmp/example.srt
 video-engine analyze /private/tmp/example-mp4.mp4
 video-engine package /private/tmp/example.videoengine /private/tmp/example-portable.videoengine
+video-engine editorial-handoff /private/tmp/example.videoengine 'Main sequence' /private/tmp/example-handoff
 ```
 
 Use a fresh path for each output. `edit` accepts a JSON array of revision-checked commands. This example sets production notes without modifying picture or sound:
@@ -36,6 +37,8 @@ Use a fresh path for each output. `edit` accepts a JSON array of revision-checke
 ```
 
 Run it with `video-engine edit PROJECT BASE edit.json --label "Set production notes"`. Use `setMotion` with editable, clip-relative X, Y, and opacity points to create a reveal or move. Point curves are hold, linear, or smooth. The Swift types in `EngineCore` define the other command bodies and validate references, edits, and timing. Assets are hashed on import and checked on render. Current output is H.264/AAC with the selected canvas, frame rate, and a decoded-frame and sync receipt. The signal analysis command reports black and silent intervals. The separate local speech adapter can find spoken phrases and turn selected dialogue into editable caption clips. It works with an explicitly configured, trusted Whisper CLI and model. Segment timings come from the model; line breaks within each segment use proportional timing and remain editable.
+
+The editorial handoff contains an OpenTimelineIO file, a relative media folder with checked copies, and an SRT when the sequence has enabled captions. It transfers picture and audio cuts, gaps, source in-points, and markers. Overlapping audio gets separate lanes. Bake retimed sources before exporting. Placement, grade, opacity, motion, and gain remain in Video Engine metadata. Export an MP4 reference if the receiver needs to match the rendered composition. Check the receiving editor's behavior before relying on it for delivery.
 
 ```sh
 video-engine transcribe INPUT.wav /path/to/whisper-cli /path/to/model.bin /private/tmp/transcript.json
