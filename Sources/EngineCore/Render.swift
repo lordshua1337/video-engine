@@ -1,4 +1,5 @@
 import CryptoKit
+import AppKit
 import CoreGraphics
 import CoreText
 import Foundation
@@ -40,7 +41,7 @@ private struct Segment: Codable {
 }
 
 public struct Renderer {
-    private static let version = "video-engine-0.1.0-motion-1"
+    private static let version = "video-engine-0.1.0-reel-1"
     public let scratch: URL
     public init(scratch: URL) { self.scratch = scratch }
 
@@ -50,6 +51,9 @@ public struct Renderer {
         try snapshot.project.validate()
         guard let sequence = snapshot.project.sequences.first(where: { $0.id == request.sequence }) else {
             throw StudioError.invalid("Unknown render sequence.")
+        }
+        if sequence.reel != nil && !request.proxy {
+            _ = try Reels.check(sequence, snapshot: snapshot, store: store, control: control)
         }
         let end = request.to ?? sequence.duration
         guard request.from >= 0, end > request.from, end <= sequence.duration else {
@@ -117,6 +121,7 @@ public struct Renderer {
             let here = clips.filter { $0.start < bound && $0.end > cursor }
             let signature = try StudioJSON.encode(here)
             var hash = Data("\(Self.version)\n\(ffmpegVersion)\n\(canvas.width)x\(canvas.height)@\(sequence.rate.expression)\n\(request.encoder.rawValue)\n\(cursor)\n\(bound)\n".utf8)
+            hash.append(Data("reel-caption=\(sequence.reel != nil)\n".utf8))
             hash.append(signature)
             hash.append(try StudioJSON.encode(here.map { roles[$0.track]! }))
             let key = digest(hash)
@@ -130,7 +135,8 @@ public struct Renderer {
             } else {
                 try FileManager.default.createDirectory(at: built, withIntermediateDirectories: true)
                 let graph = try makeGraph(here, roles: roles, files: files, project: snapshot.project, canvas: canvas,
-                                          rate: sequence.rate, start: cursor, end: bound, folder: built)
+                                          rate: sequence.rate, start: cursor, end: bound, folder: built,
+                                          captionBand: sequence.reel == nil ? nil : Reels.captionBand)
                 try renderSegment(graph, into: built, canvas: canvas, rate: sequence.rate, frames: bound - cursor,
                                   encoder: request.encoder, control: control)
                 let video = built.appendingPathComponent("picture.mp4")
@@ -214,7 +220,7 @@ private struct Graph {
 
 extension Renderer {
     private func makeGraph(_ clips: [Clip], roles: [UUID: Role], files: [String: URL], project: Project,
-                           canvas: Canvas, rate: Rate, start: Int, end: Int, folder: URL) throws -> Graph {
+                           canvas: Canvas, rate: Rate, start: Int, end: Int, folder: URL, captionBand: Rect?) throws -> Graph {
         let sampleCount = rate.samples(end) - rate.samples(start)
         var inputs = ["-f", "lavfi", "-i", "color=c=0x111417:s=\(canvas.width)x\(canvas.height):r=\(rate.expression)"]
         var filters = ["[0:v]format=yuv444p,trim=end_frame=\(end - start),setpts=PTS-STARTPTS[background]",
@@ -232,7 +238,7 @@ extension Renderer {
             let media: URL
             if role == .caption {
                 media = folder.appendingPathComponent("caption-\(input).png")
-                try textPlate(clip.text!, canvas: canvas, at: media)
+                try textPlate(clip.text!, canvas: canvas, band: captionBand, at: media)
             } else {
                 media = files[clip.asset!]!
             }
@@ -259,11 +265,9 @@ extension Renderer {
                 continue
             }
 
-            let frame = appearance.frame
-            let w = max(2, Int((frame.width * Double(canvas.width)).rounded()) / 2 * 2)
-            let h = max(2, Int((frame.height * Double(canvas.height)).rounded()) / 2 * 2)
-            let x = Int((frame.x * Double(canvas.width)).rounded()) / 2 * 2
-            let y = Int((frame.y * Double(canvas.height)).rounded()) / 2 * 2
+            let frame = appearance.frame.pixelFrame(on: canvas)
+            let w = Int(frame.width), h = Int(frame.height)
+            let x = Int(frame.minX), y = Int(frame.minY)
             let crop = appearance.crop
             let scaling = appearance.fit == .cover
                 ? "scale=\(w):\(h):force_original_aspect_ratio=increase,crop=\(w):\(h)"
@@ -325,7 +329,7 @@ private func gainExpression(inFrames: Int, outFrames: Int, length: Int, offset: 
     return "\(inRamp)*\(outRamp)"
 }
 
-private func textPlate(_ text: String, canvas: Canvas, at destination: URL) throws {
+private func textPlate(_ text: String, canvas: Canvas, band: Rect?, at destination: URL) throws {
     guard let context = CGContext(data: nil, width: canvas.width, height: canvas.height, bitsPerComponent: 8,
                                   bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
@@ -333,18 +337,30 @@ private func textPlate(_ text: String, canvas: Canvas, at destination: URL) thro
     }
     let width = CGFloat(canvas.width), height = CGFloat(canvas.height)
     let size = max(CGFloat(10), min(width, height) * 0.045)
-    let font = CTFontCreateWithName("HelveticaNeue-Medium" as CFString, size, nil)
+    let font = CTFontCreateWithName((band == nil ? "HelveticaNeue-Medium" : "HelveticaNeue-Bold") as CFString, size, nil)
+    let alignment = NSMutableParagraphStyle()
+    alignment.alignment = band == nil ? .left : .center
     let attributed = NSAttributedString(string: text, attributes: [
         NSAttributedString.Key(kCTFontAttributeName as String): font,
+        .paragraphStyle: alignment,
         NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 1, alpha: 1),
     ])
     let setter = CTFramesetterCreateWithAttributedString(attributed)
-    let maxWidth = width * 0.76
+    let bandPixels = band?.pixelFrame(on: canvas)
+    let margin = size * 0.48
+    let maxWidth = bandPixels.map { $0.width - 2 * margin - 6 } ?? width * 0.76
     let measured = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(), nil,
                                                                CGSize(width: maxWidth, height: height * 0.34), nil)
-    let margin = size * 0.48
-    let box = CGRect(x: (width - measured.width) / 2, y: height * 0.10, width: measured.width + 3,
-                     height: ceil(measured.height) + 4)
+    let innerHeight = ceil(measured.height) + 4
+    if let bandPixels {
+        let lineHeight = CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font)
+        guard innerHeight <= lineHeight * 2 + 8, innerHeight + margin * 1.5 <= bandPixels.height else {
+            throw StudioError.invalid("Split this Reel caption into phrases that fit in two lines.")
+        }
+    }
+    let box = CGRect(x: (bandPixels?.midX ?? width / 2) - measured.width / 2,
+                     y: bandPixels.map { height - $0.midY - innerHeight / 2 } ?? height * 0.10,
+                     width: measured.width + 3, height: innerHeight)
     context.setFillColor(CGColor(gray: 0.045, alpha: 0.86))
     context.addPath(CGPath(roundedRect: box.insetBy(dx: -margin, dy: -margin * 0.75),
                            cornerWidth: margin * 0.55, cornerHeight: margin * 0.55, transform: nil))

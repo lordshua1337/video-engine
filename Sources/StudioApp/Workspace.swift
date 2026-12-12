@@ -293,6 +293,10 @@ private struct Inspector: View {
                         Divider()
                         Button("New portrait variant") { editor.branch(to: .portrait, name: "Portrait variant") }
                         Button("New landscape variant") { editor.branch(to: .landscape, name: "Landscape variant") }
+                        if editor.sequence?.reel != nil {
+                            Button("Check Instagram Reel") { editor.checkReel() }
+                                .disabled(editor.rendering)
+                        }
                         Button("Export captions…") { editor.exportCaptions() }
                             .disabled(editor.sequence?.clips.contains(where: { $0.text != nil }) != true)
                     }.padding(13)

@@ -14,6 +14,8 @@ A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and r
 - Run `python3 scripts/qualify-resume.py ENGINE DESTINATION/fixture.videoengine 'Multitrack stress'` on the stress fixture. It interrupts the render process group after the first segment receipt, checks for absence of partial delivery, retries on the same cache, and compares to a cold render.
 - Run `python scripts/qualify-handoff.py ENGINE` in an environment with OpenTimelineIO 0.18.1 installed. It moves the output package and independently reads its editorial timing and relative media links. The official Apple Silicon CPython 3.11 wheel passed. The locally compiled CPython 3.14 extension failed on its own empty-timeline control.
 
+- The Reel qualification checks a valid full-resolution render and deliberate failures for presenter area over half, too much time uncovered, foreground that misses the face, a short crossing, an opacity-only reveal, and duplicate presenter layers. Invalid full exports leave no output. For a configured portrait sequence, run `reel-check` against the same revision chosen for export and inspect the actual frames separately.
+
 ## Observed milestone proof
 
 - The first native preview exposed a crash after the export had already succeeded. The revised AVFoundation frame view was exercised in the ad-hoc signed QA build. Open Test Project rendered 350 frames, the native playhead advanced, Add Marker committed a new revision, and Undo restored the reviewed preview revision.
@@ -25,6 +27,8 @@ A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and r
 - In a hard-interruption test using that same fixture, the retry reused one completed segment. The resumed and cold exports decoded to 2,250 frames, accounted for 4,320,000 audio samples, and matched SHA-256 `e751c7c3210aa532592242bf97cb2545094d31a8a2de62951bfec94cae0a34dd`. This tests the CLI renderer and local cache. It does not establish mid-job recovery of the remote worker.
 - The authenticated loopback run verified project scope, replay, queued cancellation, conflict, restart, artifact hashes, and token rotation. The Mac Studio's SSH port responded over Tailscale, but the available login was denied. The live target worker is pending.
 - The official OpenTimelineIO library read a relocated handoff at 30000/1001, including source trims, two audio lanes for overlapping clips, gaps, markers, captions, and three hashed media copies. An existing destination was preserved and an unbaked retime produced a clear rejection with no partial output. Import into a third-party editor remains open.
+
+- An approved existing 31.48-second presenter and interface test was assembled from original footage in a private project. The portrait check measured 35.94% maximum presenter placement, seven 1.40-second crossings and 4.72 seconds maximum uncovered. The rendered file decoded all 787 frames at 1080 × 1920 and 25 fps. The reopened package returned the same Reel report. Eight distributed samples had zero measured dialogue offset at 8 kHz. Phone-size decoded frames and transition sequences were inspected. Sound-on listening and a fresh provider export were outside this proof.
 
 ## Evidence levels
 

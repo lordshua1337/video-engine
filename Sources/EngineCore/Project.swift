@@ -137,13 +137,14 @@ public struct Clip: Codable, Equatable, Identifiable {
     public var appearance: Appearance
     public var link: UUID?
     public var motion: [MotionChannel]?
+    public var reelFace: Rect?
 
     public init(id: UUID = UUID(), track: UUID, asset: String? = nil, text: String? = nil,
                 start: Int, duration: Int, source: Double = 0, playbackRate: Double = 1,
-                gain: Double = 1, appearance: Appearance = Appearance(), link: UUID? = nil, motion: [MotionChannel]? = nil) {
+                gain: Double = 1, appearance: Appearance = Appearance(), link: UUID? = nil, motion: [MotionChannel]? = nil, reelFace: Rect? = nil) {
         self.id = id; self.track = track; self.asset = asset; self.text = text
         self.start = start; self.duration = duration; self.source = source
-        self.playbackRate = playbackRate; self.gain = gain; self.appearance = appearance; self.link = link; self.motion = motion
+        self.playbackRate = playbackRate; self.gain = gain; self.appearance = appearance; self.link = link; self.motion = motion; self.reelFace = reelFace
     }
 
     public var end: Int { start + duration }
@@ -176,12 +177,13 @@ public struct Sequence: Codable, Equatable, Identifiable {
     public var tracks: [Track]
     public var clips: [Clip]
     public var markers: [Marker]
+    public var reel: ReelSettings?
 
     public init(_ name: String = "Main sequence", canvas: Canvas = .landscape, rate: Rate = .fps25,
                 id: UUID = UUID(), tracks: [Track] = [Track("Picture", .video), Track("Graphics", .video),
                                                        Track("Dialogue", .audio), Track("Captions", .caption)]) {
         self.id = id; self.name = name; self.canvas = canvas; self.rate = rate
-        self.tracks = tracks; clips = []; markers = []
+        self.tracks = tracks; clips = []; markers = []; reel = nil
     }
     public var duration: Int { clips.map(\.end).max() ?? 0 }
 }
@@ -230,7 +232,8 @@ public struct Project: Codable, Equatable {
                 guard let track = tracks[clip.track], (0...maximumFrames).contains(clip.start),
                       clip.duration > 0, clip.duration <= maximumFrames - clip.start,
                       clip.source.isFinite, clip.source >= 0, (0.125...8).contains(clip.playbackRate),
-                      (0...4).contains(clip.gain), clip.appearance.valid(duration: clip.duration) else {
+                      (0...4).contains(clip.gain), clip.appearance.valid(duration: clip.duration),
+                      clip.reelFace.map({ $0.valid && track.role == .video }) ?? true else {
                     throw StudioError.invalid("A clip has invalid timing or controls.")
                 }
                 if let motion = clip.motion, !motion.isEmpty {

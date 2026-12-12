@@ -362,6 +362,26 @@ final class Editor: ObservableObject {
         }
     }
 
+    func checkReel() {
+        guard !rendering, let sequence, let snapshot, let projectURL else { return }
+        status = "Checking Reel placement and timing…"
+        Task {
+            do {
+                let report = try await Task.detached {
+                    try Reels.check(sequence, snapshot: snapshot, store: Store(projectURL))
+                }.value
+                guard self.projectURL == projectURL, self.snapshot?.revision == snapshot.revision,
+                      self.sequenceID == sequence.id else { return }
+                let size = report.maxPresenterFraction.formatted(.percent.precision(.fractionLength(1)))
+                let seconds = report.longestUncoveredSeconds.formatted(.number.precision(.fractionLength(2)))
+                status = "Reel checks passed · presenter up to \(size) · longest uncovered \(seconds) s"
+            } catch {
+                if self.projectURL == projectURL, self.snapshot?.revision == snapshot.revision,
+                   self.sequenceID == sequence.id { show(error) }
+            }
+        }
+    }
+
     func render(export: Bool) {
         guard !rendering, let sequence, sequence.duration > 0, let snapshot, let projectURL else { return }
         let destination: URL

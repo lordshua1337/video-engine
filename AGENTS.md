@@ -6,6 +6,7 @@ Before editing or reviewing a cut, read the [video editing guide](engineering/vi
 
 1. Answer Josh directly when he speaks. When reporting what you understood, enumerate every substantive point in detail. Distinguish what Josh said, what you inferred, and what still needs evidence. Apply this to future tasks and handoffs.
 2. Josh gives creative direction. The agent remains the operator. Useful production capabilities must exist in the installed studio and its operator interface. Verify edits through that interface and keep the project editable.
+   Follow the [two-cut workflow](engineering/reel-workflow.md) for platform deliverables. Qualify the custom Reel from the original presenter master.
 3. Build from current verified tools and source contracts. Feature breadth and integration matter. Read the relevant repository instructions, supplied references, and recorded corrections before starting work. Reuse editing primitives without reusing creative treatments by default.
 4. Continue through implementation and actual verification within the approved scope. Report missing inputs, unsupported operations, access failures, and unrun checks. Keep fixture, desktop UI, Studio host, provider, and final artifact evidence distinct.
 5. Record corrections in the engineering log, with the decision error, missed check, fix, and observed proof. Treat fixes as global across relevant workflows unless Josh limits them. Preserve the original feedback in the authorized private source register. Record an executable regression where the requirement can be measured.

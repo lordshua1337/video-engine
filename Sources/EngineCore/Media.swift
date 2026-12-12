@@ -65,6 +65,10 @@ public enum MediaTools {
         public let height: Int?
         public let duration: String?
         public let nb_read_frames: String?
+        public let pix_fmt: String?
+        public let sample_aspect_ratio: String?
+        public let side_data_list: [SideData]?
+        public struct SideData: Decodable { let rotation: Int? }
         public let disposition: [String: Int]?
     }
 

@@ -55,6 +55,7 @@ func runStudioCLI() async throws {
         package PROJECT DESTINATION [--revision NUMBER]
         editorial-handoff PROJECT SEQUENCE DESTINATION [--revision NUMBER]
         captions PROJECT SEQUENCE DESTINATION.srt
+        reel-check PROJECT SEQUENCE [--revision NUMBER]
         analyze MEDIA
         transcribe MEDIA WHISPER_CLI MODEL DESTINATION.json [--language en]
         find-phrase TRANSCRIPT.json "spoken phrase"
@@ -138,6 +139,12 @@ func runStudioCLI() async throws {
         let path = try input.url(3, "caption destination")
         try Captions.write(sequence, to: path)
         try emit(["captions": path.path])
+    case "reel-check":
+        let store = try input.store()
+        let revision = try input.option("--revision").map { Int64(try input.int($0)) }
+        let snapshot = try store.read(revision: revision)
+        let sequence = try select(input.at(2, "sequence"), from: snapshot)
+        try emit(Reels.check(sequence, snapshot: snapshot, store: store))
     case "render":
         let store = try input.store()
         let revision = try input.option("--revision").map { Int64(try input.int($0)) }

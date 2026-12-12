@@ -4,6 +4,7 @@ public enum Edit: Codable {
     case addSequence(Sequence)
     case branch(UUID, String, UUID, Canvas?)
     case setSequence(UUID, String, Canvas)
+    case setReel(UUID, ReelSettings?)
     case setEditorial(Editorial)
     case registerAsset(Asset)
     case addTrack(UUID, Track)
@@ -25,10 +26,15 @@ public enum Edit: Codable {
             var child = try get(source, from: project)
             child.id = id
             child.name = name
-            if let canvas { child.canvas = canvas }
+            if let canvas {
+                child.canvas = canvas
+                if canvas != .portrait { child.reel = nil }
+            }
             project.sequences.append(child)
         case let .setSequence(id, name, canvas):
             try mutate(id, in: &project) { $0.name = name; $0.canvas = canvas }
+        case let .setReel(id, settings):
+            try mutate(id, in: &project) { $0.reel = settings }
         case let .setEditorial(editorial):
             project.editorial = editorial
         case let .registerAsset(asset):

@@ -257,6 +257,94 @@ final class EngineTests {
         ])], base: revision.revision, label: "Reject illegal opacity"))
     }
 
+    func testInstagramReelCoverageAndExportRejection() throws {
+        let root = try temporary()
+        let directory = root.appendingPathComponent("project")
+        let initial = try Fixtures.create(at: directory)
+        let store = try Store(directory)
+        let reel = initial.project.sequences[1]
+        let hostTrack = reel.tracks[0].id, foregroundTrack = reel.tracks[1].id
+        var host = reel.clips.first { $0.track == hostTrack }!
+        var screen = reel.clips.first { $0.track == foregroundTrack }!
+        host.appearance.frame = Rect(0, 0.35, 1, 0.5)
+        host.reelFace = Rect(0.38, 0.10, 0.24, 0.24)
+        screen.appearance.frame = Rect(0.1, 0.04, 0.8, 0.34)
+        screen.motion = [MotionChannel(.offsetY, points: [
+            .init(0, 0), .init(104, 0, curve: .smooth), .init(111, 0.29),
+            .init(141, 0.29, curve: .smooth), .init(149, 0),
+            .init(228, 0, curve: .smooth), .init(235, 0.29),
+            .init(265, 0.29, curve: .smooth), .init(273, 0),
+        ])]
+        let valid = try store.apply([.replace(reel.id, host), .replace(reel.id, screen),
+                                     .setReel(reel.id, ReelSettings(presenterTrack: hostTrack,
+                                                                        foregroundTrack: foregroundTrack))],
+                                    base: initial.revision, label: "Set up Reel")
+        let configured = valid.project.sequences[1]
+        let result = try Reels.check(configured, snapshot: valid, store: store)
+        XCTAssertEqual(result.maxPresenterFraction, 0.5)
+        XCTAssertEqual(result.crossings.count, 2)
+        XCTAssertTrue(result.longestUncoveredSeconds <= 5)
+        XCTAssertEqual(try Store(directory).read().project, valid.project)
+        let preview = root.appendingPathComponent("proof.mp4")
+        let renderer = Renderer(scratch: root.appendingPathComponent("cache"))
+        let request = RenderRequest(sequence: reel.id, from: 100, to: 103)
+        let receipt = try renderer.render(request, snapshot: valid, store: store, to: preview)
+        XCTAssertEqual(receipt.dimensions, Canvas.portrait)
+        XCTAssertEqual(receipt.decodedFrames, 3)
+
+        func reject(_ snapshot: Snapshot, _ detail: String) throws {
+            let broken = snapshot.project.sequences[1]
+            do {
+                _ = try Reels.check(broken, snapshot: snapshot, store: store)
+                XCTFail("Reel check accepted \(detail).")
+            } catch {
+                XCTAssertTrue(error.localizedDescription.contains(detail))
+            }
+        }
+        var wrong = host
+        wrong.appearance.frame.height = 0.54
+        let tooLarge = try store.apply([.replace(reel.id, wrong)], base: valid.revision, label: "Oversize presenter")
+        try reject(tooLarge, "more than 50%")
+        let rejected = root.appendingPathComponent("rejected.mp4")
+        XCTAssertThrowsError(try renderer.render(request, snapshot: tooLarge, store: store, to: rejected))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: rejected.path))
+
+        wrong = screen
+        wrong.appearance.opacity = 0.5
+        let transparent = try store.apply([.replace(reel.id, host), .replace(reel.id, wrong)], base: tooLarge.revision, label: "Try translucent foreground")
+        try reject(transparent, "more than 5 seconds")
+        wrong = screen
+        wrong.motion = [MotionChannel(.offsetX, points: [.init(0, 0), .init(349, 0.1)])]
+        let missedFace = try store.apply([.replace(reel.id, wrong)], base: transparent.revision, label: "Move screen beside face")
+        try reject(missedFace, "more than 5 seconds")
+        wrong = screen
+        wrong.motion = [MotionChannel(.offsetY, points: [
+            .init(0, 0), .init(100, 0), .init(105, 0.29), .init(110, 0.29), .init(115, 0)
+        ])]
+        let tooBrief = try store.apply([.replace(reel.id, wrong)], base: missedFace.revision, label: "Short face crossing")
+        try reject(tooBrief, "must last 1–2 seconds")
+
+        wrong = screen
+        wrong.appearance.frame.y = 0.33
+        wrong.motion = [
+            MotionChannel(.offsetX, points: [.init(0, 0), .init(349, 0.1)]),
+            MotionChannel(.opacity, points: [
+                .init(0, 0, curve: .hold), .init(109, 1, curve: .hold), .init(143, 0, curve: .hold),
+            ]),
+        ]
+        let onlyFade = try store.apply([.replace(reel.id, wrong)], base: tooBrief.revision,
+                                       label: "Fade an already covering foreground")
+        try reject(onlyFade, "must move across the face")
+
+        let duplicateTrack = Track("Duplicate presenter", .video)
+        var duplicate = host
+        duplicate.id = UUID()
+        duplicate.track = duplicateTrack.id
+        let repeatedHost = try store.apply([.replace(reel.id, screen), .addTrack(reel.id, duplicateTrack),
+                                             .insert(reel.id, duplicate)], base: onlyFade.revision, label: "Duplicate presenter layer")
+        try reject(repeatedHost, "foreground video track above the presenter")
+    }
+
     func testCancelDoesNotDeliverAnArtifact() throws {
         let root = try temporary()
         let location = root.appendingPathComponent("project")
@@ -286,6 +374,7 @@ struct Qualification {
             checks.run("B-roll JSON round-trip", checks.testBrollScenePersistsOriginalJSON),
             checks.run("Dual render, cache, and portable project", checks.testFixturePackageAndRenderWithCache),
             checks.run("Motion curves and decoded frame placement", checks.testMotionChannelsRenderOnSourceFrameClock),
+            checks.run("Instagram Reel geometry, foreground timing, and export gate", checks.testInstagramReelCoverageAndExportRejection),
             checks.run("Canceled render creates no delivery", checks.testCancelDoesNotDeliverAnArtifact),
         ]
         print("\(results.filter { $0 }.count)/\(results.count) checks passed")
