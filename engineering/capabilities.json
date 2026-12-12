@@ -1,0 +1,1917 @@
+{
+  "version": 1,
+  "statuses": [
+    "planned",
+    "partial",
+    "verified-local",
+    "verified-studio"
+  ],
+  "features": [
+    {
+      "id": "A01",
+      "name": "Production brief",
+      "acceptance": "Reopen both versions of a brief after changing its audience",
+      "status": "partial",
+      "evidence": [
+        "Editable brief and save/reopen tests; structured audience, purpose, and constraints remain open"
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "Concept variants",
+      "acceptance": "Branch three concepts and edit one independently",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A03",
+      "name": "Project and episode hierarchy",
+      "acceptance": "Open two shared-campaign episodes and resolve their own materials",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A04",
+      "name": "Treatment and outline",
+      "acceptance": "Reorder treatment sections and verify outline links",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A05",
+      "name": "Scene and chapter planning",
+      "acceptance": "Move a chapter and confirm linked scenes and IDs",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A06",
+      "name": "Script revisions",
+      "acceptance": "Revise two lines and compare their exact words",
+      "status": "partial",
+      "evidence": [
+        "Revisioned production notes; line-level compare remains open"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "Spoken read and runtime estimate",
+      "acceptance": "Add timed holds and reconcile the runtime estimate",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A08",
+      "name": "Pronunciation guide",
+      "acceptance": "Display a phonetic reading in capture and script export",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A09",
+      "name": "Script picture and sound cues",
+      "acceptance": "Navigate from one line to both visual and sound cues",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "A10",
+      "name": "Alternate endings and sequence branches",
+      "acceptance": "Fork alternate endings and confirm distinct outputs",
+      "status": "partial",
+      "evidence": [
+        "Sequence branch and independent aspect; alternate ending playback not isolated"
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "Source register",
+      "acceptance": "Reopen cited snapshot including original date",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B02",
+      "name": "Claim to source links",
+      "acceptance": "Jump from a claim to recorded quote page or frame",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B03",
+      "name": "Source disagreement",
+      "acceptance": "Show conflicting sources and block silent claim resolution",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B04",
+      "name": "Reference boards",
+      "acceptance": "Reopen grouping and notes on the reference board",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B05",
+      "name": "Asset usage rights",
+      "acceptance": "Detect destination-incompatible rights before delivery",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B06",
+      "name": "Performer consent",
+      "acceptance": "Flag an expired release attached to a take",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B07",
+      "name": "Asset origin labels",
+      "acceptance": "Identify all three asset origins in review and export",
+      "status": "partial",
+      "evidence": [
+        "Persisted asset origin labels; complete export provenance remains open"
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Attribution and credits",
+      "acceptance": "Deduplicate attribution over repeated uses",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B09",
+      "name": "Content credentials",
+      "acceptance": "Verify provenance chain independently",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "B10",
+      "name": "Retired assets",
+      "acceptance": "Block a new placement of a retired asset",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C01",
+      "name": "Storyboard frame links",
+      "acceptance": "Replace a storyboard frame and preserve linked scene ID",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C02",
+      "name": "Shot list and coverage",
+      "acceptance": "Flag missing coverage in a two-person scene",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C03",
+      "name": "Animatic",
+      "acceptance": "Export and compare board changes to narration cues",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C04",
+      "name": "Framing and safe areas",
+      "acceptance": "Detect distinct collisions in each output guide",
+      "status": "partial",
+      "evidence": [
+        "Normalized layout and decoded profiles; safe-area collision test remains open"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Camera and lens planning",
+      "acceptance": "Change focal length while retaining camera path",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C06",
+      "name": "Lighting and art direction boards",
+      "acceptance": "Reopen shot-linked lighting references",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C07",
+      "name": "Asset requests",
+      "acceptance": "Resolve linked requests when a verified asset arrives",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C08",
+      "name": "Scene schedule",
+      "acceptance": "Recalculate a schedule and mark the resulting overlap",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C09",
+      "name": "Budget and resource estimate",
+      "acceptance": "Change size and profile and report revised resource needs",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "C10",
+      "name": "Shot continuity",
+      "acceptance": "Display continuity notes beside the correct takes",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D01",
+      "name": "Window and display capture",
+      "acceptance": "Capture one selected window while another changes",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D02",
+      "name": "System and microphone capture",
+      "acceptance": "Record separate system tone and mic speech",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D03",
+      "name": "Camera and microphone recording",
+      "acceptance": "Record a marked clap and verify image and sound sync",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D04",
+      "name": "Capture input markers",
+      "acceptance": "Identify all three recorded click markers",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D05",
+      "name": "Teleprompter and take cues",
+      "acceptance": "Link a prompted take to its exact script version",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D06",
+      "name": "Input monitoring",
+      "acceptance": "Warn on a deliberately clipped capture",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D07",
+      "name": "Take comparisons",
+      "acceptance": "Retain the selected take after reopening",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D08",
+      "name": "Timecode and clap alignment",
+      "acceptance": "Align a known offset by timecode or clap",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D09",
+      "name": "Interrupted capture recovery",
+      "acceptance": "Recover the intact section of an interrupted recording",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "D10",
+      "name": "Capture controls and authorization",
+      "acceptance": "Verify permission denial and actual recording stop",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E01",
+      "name": "Media and sequence import",
+      "acceptance": "Probe representative imported formats and media metadata",
+      "status": "partial",
+      "evidence": [
+        "Three synthetic MOV/WAV sources and ProRes plate; additional container, audio, still, and sequence cases remain open"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Content deduplication",
+      "acceptance": "Import byte-identical copies under different names once",
+      "status": "partial",
+      "evidence": [
+        "Content-addressed asset file names and hash verification; explicit duplicate media qualification remains open"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Variable-rate conform",
+      "acceptance": "Seek by time through a numbered variable-rate fixture",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E04",
+      "name": "Linked proxy switching",
+      "acceptance": "Switch to and from a proxy and preserve frame identity",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E05",
+      "name": "Asset relink",
+      "acceptance": "Relink moved media and reject mismatching bytes",
+      "status": "partial",
+      "evidence": [
+        "Missing or changed media detection and package readback; relink UI remains open"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Bins tags and search",
+      "acceptance": "Find expected assets by tag and spoken words",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E07",
+      "name": "Filmstrips and waveforms",
+      "acceptance": "Check filmstrip frame identity and waveform transients",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E08",
+      "name": "Image sequence gap detection",
+      "acceptance": "Retain image sequence numbering while flagging a gap",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E09",
+      "name": "Timecode and orientation",
+      "acceptance": "Display rotated source and preserve start timecode",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "E10",
+      "name": "Audio channel routing",
+      "acceptance": "Route channel-specific tones to the intended tracks",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "F01",
+      "name": "Multitrack sequence",
+      "acceptance": "Validate expected stack and mix across multiple tracks",
+      "status": "verified-local",
+      "evidence": [
+        "Dual render, cache, and portable project"
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Nested sequences",
+      "acceptance": "Update nested content in all linked parent ranges",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "F03",
+      "name": "Sequence branches",
+      "acceptance": "Edit one branch while siblings retain their own cuts",
+      "status": "partial",
+      "evidence": [
+        "Independent variants and track locks; general version UI remains open"
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Linked and detached clips",
+      "acceptance": "Move linked media and demonstrate independent detached movement",
+      "status": "partial",
+      "evidence": [
+        "Application can link picture and dialogue and split linked clips; complete linked edit and detached movement case remains open"
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Track locks and targeting",
+      "acceptance": "Reject picture and ripple edits on a locked track",
+      "status": "partial",
+      "evidence": [
+        "Lock prevents insert; range targeting tests remain open"
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Markers ranges and chapters",
+      "acceptance": "Ripple before an anchored cue and preserve its attachment",
+      "status": "partial",
+      "evidence": [
+        "Marker, chapter, and note model; ripple cue relocation tested"
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Timeline navigation and zoom",
+      "acceptance": "Jump between cuts and verify playhead and viewer agree",
+      "status": "partial",
+      "evidence": [
+        "Native timeline zoom and playhead; large project navigation qualification remains open"
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Undo and redo",
+      "acceptance": "Undo a compound edit to the exact prior state",
+      "status": "verified-local",
+      "evidence": [
+        "Project, undo, redo, reopen"
+      ]
+    },
+    {
+      "id": "F09",
+      "name": "Revision comparison",
+      "acceptance": "Compare two revisions at corresponding scene markers",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "F10",
+      "name": "Batch range edits",
+      "acceptance": "Make a bounded batch edit and reconcile all dependent ranges",
+      "status": "partial",
+      "evidence": [
+        "Atomic batched typed edits; selected-range scripting and dependent sequences remain open"
+      ]
+    },
+    {
+      "id": "G01",
+      "name": "Insert and overwrite",
+      "acceptance": "Check downstream timings for insert and overwrite",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "name": "Ripple trim and delete",
+      "acceptance": "Ripple a known range with linked downstream clips and cues",
+      "status": "partial",
+      "evidence": [
+        "Split and ripple move timeline cues; general ripple trim remains open"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "Roll edit",
+      "acceptance": "Roll an edit and preserve combined duration",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "name": "Slip edit",
+      "acceptance": "Slip a source while retaining timeline bounds",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "name": "Slide edit",
+      "acceptance": "Slide between neighbors with source handles",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "name": "Split lift and extract",
+      "acceptance": "Verify retained content and gaps after split lift and extract",
+      "status": "partial",
+      "evidence": [
+        "Split and range ripple exercise; general lift/extract remain open"
+      ]
+    },
+    {
+      "id": "G07",
+      "name": "Transition handles",
+      "acceptance": "Report available handles for an oversized dissolve",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "name": "J-cuts and L-cuts",
+      "acceptance": "Verify exact lead and tail for both audio-split edit types",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "name": "Multicam switching",
+      "acceptance": "Switch timecoded angles without discontinuity in dialogue",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "name": "Replace and match frame",
+      "acceptance": "Replace a take and match frame to its source",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H01",
+      "name": "Constant-speed retiming",
+      "acceptance": "Verify half-speed frame mapping and duration",
+      "status": "partial",
+      "evidence": [
+        "Playback-rate operator and graph compilation implemented; independent non-unity frame verification remains open"
+      ]
+    },
+    {
+      "id": "H02",
+      "name": "Speed ramp",
+      "acceptance": "Match ramp time anchors and interpolation curve",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H03",
+      "name": "Freeze and hold",
+      "acceptance": "Hold one layer while other layers advance",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H04",
+      "name": "Reverse playback",
+      "acceptance": "Reverse numbered frames with selected audio treatment",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H05",
+      "name": "Frame interpolation",
+      "acceptance": "Check interpolation count and inspect moving edges",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H06",
+      "name": "Frame-rate conversion",
+      "acceptance": "Verify cadence and duration of mixed-rate source conversions",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H07",
+      "name": "Frame and sample stepping",
+      "acceptance": "Step one picture frame and one audio sample",
+      "status": "partial",
+      "evidence": [
+        "Exact segment sample clock; sample-stepping UI remains open"
+      ]
+    },
+    {
+      "id": "H08",
+      "name": "Clock drift correction",
+      "acceptance": "Align drift markers at start midpoint and end",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H09",
+      "name": "Media looping",
+      "acceptance": "Verify output frame for each repeated interval",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "H10",
+      "name": "Protected cue offsets",
+      "acceptance": "Preserve a protected timing hold or report a conflict",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "I01",
+      "name": "Arbitrary canvas",
+      "acceptance": "Probe external, custom, and platform canvas sizes",
+      "status": "partial",
+      "evidence": [
+        "Landscape and portrait fixture outputs; uncommon canvas test remains open"
+      ]
+    },
+    {
+      "id": "I02",
+      "name": "Position and crop controls",
+      "acceptance": "Measure geometry of a transformed marked target",
+      "status": "partial",
+      "evidence": [
+        "Picture placement, crop, and scale implemented; rotation remains open"
+      ]
+    },
+    {
+      "id": "I03",
+      "name": "Linked variants and overrides",
+      "acceptance": "Update shared source and isolate a layout override",
+      "status": "partial",
+      "evidence": [
+        "Editable branched formats; shared performance revision propagation remains open"
+      ]
+    },
+    {
+      "id": "I04",
+      "name": "Guides and alignment",
+      "acceptance": "Verify snapped positions and guides after reopening",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "I05",
+      "name": "Text styles",
+      "acceptance": "Inspect selected fonts weight spacing and script shaping",
+      "status": "partial",
+      "evidence": [
+        "CoreText wrapping and captions; font, style, and mixed-script qualification remain open"
+      ]
+    },
+    {
+      "id": "I06",
+      "name": "Font resolution",
+      "acceptance": "Report a missing font and verify authorized substitute",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "I07",
+      "name": "Dynamic text reflow",
+      "acceptance": "Reflow longer text inside protected boundaries",
+      "status": "partial",
+      "evidence": [
+        "Basic text box scales to canvas and refuses overflowing cues; bespoke guides remain open"
+      ]
+    },
+    {
+      "id": "I08",
+      "name": "Vector paths",
+      "acceptance": "Edit vector paths and render crisp edges at two sizes",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "I09",
+      "name": "Data graphics",
+      "acceptance": "Match graphics to data units labels and exact values",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "I10",
+      "name": "Brand tokens",
+      "acceptance": "Update linked colors while preserving overrides",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J01",
+      "name": "Property keyframes",
+      "acceptance": "Sample a keyframed property in preview and export",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J02",
+      "name": "Curve and easing editor",
+      "acceptance": "Match authored curve and exact boundary values",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J03",
+      "name": "Path motion",
+      "acceptance": "Follow the path and tangent on marked frames",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J04",
+      "name": "Parenting",
+      "acceptance": "Evaluate grouped transforms correctly",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J05",
+      "name": "Nested animation timing",
+      "acceptance": "Retime and preserve interior scene cues",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J06",
+      "name": "Animated masks",
+      "acceptance": "Check moving feathered matte edges",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J07",
+      "name": "Procedural motion",
+      "acceptance": "Reproduce a parameterized seeded scene",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J08",
+      "name": "2.5D parallax",
+      "acceptance": "Validate parallax and plane occlusion",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J09",
+      "name": "Video and vector motion adapters",
+      "acceptance": "Compare random seek and linear playback in both adapters",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "J10",
+      "name": "Reusable scenes",
+      "acceptance": "Save and reuse editable independent scene instances",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K01",
+      "name": "Point tracking",
+      "acceptance": "Measure the distance to known tracking points",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K02",
+      "name": "Planar tracking",
+      "acceptance": "Check known corners on selected frames",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K03",
+      "name": "Camera solve",
+      "acceptance": "Reproject calibrated 3D points within tolerance",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K04",
+      "name": "Bezier rotoscoping",
+      "acceptance": "Review a foreground pass with editable spline edges",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K05",
+      "name": "Subject segmentation",
+      "acceptance": "Compare editable masks to reference occlusion and hair",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K06",
+      "name": "Chroma key",
+      "acceptance": "Inspect key edges and spill over light and dark backgrounds",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K07",
+      "name": "Alpha interpretation",
+      "acceptance": "Measure straight and premultiplied alpha composites",
+      "status": "partial",
+      "evidence": [
+        "Renderer uses alpha layers, including transparent caption plates; straight and premultiplied reference test remains open"
+      ]
+    },
+    {
+      "id": "K08",
+      "name": "Screen replacement with occlusion",
+      "acceptance": "Verify transformed insert and foreground occlusion",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K09",
+      "name": "Stabilization",
+      "acceptance": "Measure residual shake and inspect cropped geometry",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "K10",
+      "name": "Image cleanup and object removal",
+      "acceptance": "Inspect temporal continuity of a reconstructed region",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L01",
+      "name": "Geometry import",
+      "acceptance": "Verify imported scene units transforms and geometry",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L02",
+      "name": "Camera and light authoring",
+      "acceptance": "Match camera and light changes to authored values",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L03",
+      "name": "Materials and textures",
+      "acceptance": "Confirm texture swap leaves unrelated elements unchanged",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L04",
+      "name": "Geometry and particles",
+      "acceptance": "Repeat a seeded simulation against its reference",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L05",
+      "name": "Rigged animation handoff",
+      "acceptance": "Compare animated pose and timebase to original",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L06",
+      "name": "3D live-action integration",
+      "acceptance": "Check registered digital objects through a camera move",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L07",
+      "name": "Lighting passes",
+      "acceptance": "Combine individually editable holdout lighting and reflection passes",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L08",
+      "name": "EXR depth and channels",
+      "acceptance": "Read selected channels at intended precision",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L09",
+      "name": "Blender render adapter",
+      "acceptance": "Render an editable Blender range on the worker",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "L10",
+      "name": "VFX revision and partial render",
+      "acceptance": "Invalidate just the outputs affected by a changed material",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M01",
+      "name": "B-roll JSON and archive support",
+      "acceptance": "Decode a representative render from each supplied archive",
+      "status": "partial",
+      "evidence": [
+        "Original JSON saved and revised archive rendered; first-archive render acceptance remains open"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Screen scene editor",
+      "acceptance": "Author a blank scene and edit an imported preset",
+      "status": "partial",
+      "evidence": [
+        "Native Motion shelf saves new JSON scene versions; direct scene-canvas editor remains open"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Frame-accurate video inserts",
+      "acceptance": "Seek randomly and compare exact embedded source frames",
+      "status": "partial",
+      "evidence": [
+        "Pinned adapter decodes indexed media frames; random-seek regression remains open"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Cursor and click motion",
+      "acceptance": "Align cursor and click states to a marked source event",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M05",
+      "name": "Focus path and callouts",
+      "acceptance": "Move a focus path and retain relevant details",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M06",
+      "name": "Screen states",
+      "acceptance": "Verify idle action pending and outcome at known cue times",
+      "status": "partial",
+      "evidence": [
+        "Rendered states from the supplied refund simulation; arbitrary authored cue binding remains open"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Multi-device composition",
+      "acceptance": "Play each device source at its authored timing",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M08",
+      "name": "Screen redaction",
+      "acceptance": "Verify redaction during every visibility interval",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M09",
+      "name": "Transparent and opaque B-roll",
+      "acceptance": "Composite transparent and opaque outputs on reference backgrounds",
+      "status": "partial",
+      "evidence": [
+        "Opaque ProRes shot delivered; alpha adapter output remains open"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Editable B-roll round-trip",
+      "acceptance": "Reopen and revise the scene on a second machine",
+      "status": "partial",
+      "evidence": [
+        "Native Motion shelf can import a saved scene version; second-machine round trip remains open"
+      ]
+    },
+    {
+      "id": "N01",
+      "name": "Asset briefs and comparisons",
+      "acceptance": "Compare candidate frames against a shared asset brief",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N02",
+      "name": "Local still generation",
+      "acceptance": "Generate a still and retain exact provenance and parameters",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N03",
+      "name": "Conditioned still generation",
+      "acceptance": "Compare source-conditioned output with registered references",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N04",
+      "name": "Masked image editing",
+      "acceptance": "Inspect a region edit against the preserved areas",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N05",
+      "name": "Outpainting",
+      "acceptance": "Expand framing and verify original geometry",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N06",
+      "name": "Local video generation",
+      "acceptance": "Generate a playable clip and retain its actual runtime and settings",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N07",
+      "name": "Image-to-motion",
+      "acceptance": "Inspect image-to-motion geometry and continuity",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N08",
+      "name": "Scratch narration",
+      "acceptance": "Identify scratch narration and align it in the animatic",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N09",
+      "name": "Approved performer workflows",
+      "acceptance": "Verify performer permissions and actual generated or recorded read",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "N10",
+      "name": "Generated asset versioning",
+      "acceptance": "Revisit an old version and resolve the original selected candidate",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O01",
+      "name": "Source color identification",
+      "acceptance": "Read source color metadata and flag ambiguous tagging",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O02",
+      "name": "Camera and log transforms",
+      "acceptance": "Match normalized chart values to a declared transform",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O03",
+      "name": "Scene-linear composite",
+      "acceptance": "Compare blended values in a managed working space",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O04",
+      "name": "Primary grading",
+      "acceptance": "Measure explicit exposure and balance changes",
+      "status": "partial",
+      "evidence": [
+        "Basic brightness, contrast, and saturation operators; independently calibrated charts remain open"
+      ]
+    },
+    {
+      "id": "O05",
+      "name": "Secondary grading",
+      "acceptance": "Track a grade within its window through motion",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O06",
+      "name": "Color scopes",
+      "acceptance": "Read known bars and chroma values on the scopes",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O07",
+      "name": "Look transforms and LUTs",
+      "acceptance": "Pin and reproduce the same look transform",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O08",
+      "name": "Shot matching",
+      "acceptance": "Compare skin neutrals and highlight continuity between cameras",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O09",
+      "name": "HDR and SDR finishing",
+      "acceptance": "Verify both target transforms and metadata from one timeline",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "O10",
+      "name": "Grain denoise and sharpening",
+      "acceptance": "Check each detail effect independently in motion",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P01",
+      "name": "Timed transcription",
+      "acceptance": "Compare word text and timestamps to a marked read",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P02",
+      "name": "Speaker labels",
+      "acceptance": "Correct a speaker and follow the assignment to the timeline",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P03",
+      "name": "Transcript edit",
+      "acceptance": "Remove selected speech and verify retained timing and breaths",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P04",
+      "name": "Noise reduction",
+      "acceptance": "Measure noise reduction and listen to speech detail",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P05",
+      "name": "Dialogue isolation",
+      "acceptance": "Compare separated dialogue with reference stems",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P06",
+      "name": "De-click de-hum de-ess",
+      "acceptance": "Attenuate three known defects without unacceptable speech artifacts",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P07",
+      "name": "Room tone and smoothing",
+      "acceptance": "Listen to the join after room tone insertion",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P08",
+      "name": "Time stretch and pitch",
+      "acceptance": "Verify selected stretch and pitch independently",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P09",
+      "name": "Sound effects spotting",
+      "acceptance": "Place three effects on known samples",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "P10",
+      "name": "Score timing",
+      "acceptance": "Retain stated musical start accents and ending",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q01",
+      "name": "Track mixer and buses",
+      "acceptance": "Mute each bus and check its isolated contribution",
+      "status": "partial",
+      "evidence": [
+        "Multiple timed stereo tracks with gain and mix; editable buses remain open"
+      ]
+    },
+    {
+      "id": "Q02",
+      "name": "Gain pan and automation",
+      "acceptance": "Measure gain pan and automation at marked samples",
+      "status": "partial",
+      "evidence": [
+        "Individual clip gain and fades; pan and richer automation remain open"
+      ]
+    },
+    {
+      "id": "Q03",
+      "name": "EQ and dynamics",
+      "acceptance": "Measure EQ response and limited peak values",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q04",
+      "name": "Sidechain ducking",
+      "acceptance": "Check ducking envelope against speech and sidechain settings",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q05",
+      "name": "Crossfades",
+      "acceptance": "Measure fade curve and listen for clicks",
+      "status": "partial",
+      "evidence": [
+        "Clip fade envelopes shipped; transition curves and perceptual checks remain open"
+      ]
+    },
+    {
+      "id": "Q06",
+      "name": "Loudness and true peak",
+      "acceptance": "Compare loudness and true peak to calibrated signals",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q07",
+      "name": "Loudness profiles",
+      "acceptance": "Probe both selected delivery profiles independently",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q08",
+      "name": "Channel layout routing",
+      "acceptance": "Verify channel order using unique channel tones",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q09",
+      "name": "Masters and stems",
+      "acceptance": "Verify stem start times and recombination",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Q10",
+      "name": "Final sync review",
+      "acceptance": "Play finished mix against visible transients and verify sync",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R01",
+      "name": "Caption import and edit",
+      "acceptance": "Round-trip timing and line breaks after editing one cue",
+      "status": "partial",
+      "evidence": [
+        "Editable caption and SRT output; standalone SRT import remains open"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Caption export and embedding",
+      "acceptance": "Read embedded and sidecar exports in an independent player",
+      "status": "partial",
+      "evidence": [
+        "SRT sidecar only; embedded and other sidecars remain open"
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Word timing",
+      "acceptance": "Check word emphasis timing against known speech",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R04",
+      "name": "Responsive captions",
+      "acceptance": "Reflow captions at target sizes without obscuring evidence",
+      "status": "partial",
+      "evidence": [
+        "Rendered portrait and landscape captions; platform safe guides remain open"
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Speaker and sound labels",
+      "acceptance": "Capture the intended speakers and important sound in subtitles",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R06",
+      "name": "Caption styles",
+      "acceptance": "Inspect animated typography and readable contrast in motion",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R07",
+      "name": "Localization and shaping",
+      "acceptance": "Verify grapheme shaping in mixed scripts",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R08",
+      "name": "Alternate language tracks",
+      "acceptance": "Switch language and verify caption and voice sync",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R09",
+      "name": "Audio description",
+      "acceptance": "Inspect description track for dialogue overlap",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R10",
+      "name": "Accessibility review",
+      "acceptance": "Catch deliberately unreadable or hazardous fixtures",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S01",
+      "name": "Content search",
+      "acceptance": "Find known spoken and visual passages by their time ranges",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S02",
+      "name": "Shot boundary analysis",
+      "acceptance": "Compare detected boundaries with marked cuts and dissolves",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S03",
+      "name": "Silence and filler review",
+      "acceptance": "Flag deliberate silence candidates without removing protected holds",
+      "status": "partial",
+      "evidence": [
+        "Signal-level silence detection tested using a known silent interval; speech-aware filler proposals remain open"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "Performance comparison",
+      "acceptance": "Compare aligned takes and expose measured differences",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S05",
+      "name": "Highlight proposals",
+      "acceptance": "Find clips with clear outcomes and exact source ranges",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S06",
+      "name": "Reframe proposals",
+      "acceptance": "Review motion-aware framing with operator adjustment",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S07",
+      "name": "Evidence and narration alignment",
+      "acceptance": "Place the exact evidence occurrence on its spoken cue",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S08",
+      "name": "Protected speech holds",
+      "acceptance": "Reject an edit that truncates a required speech hold",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S09",
+      "name": "Same-take comparisons",
+      "acceptance": "Compare three distinct output edits on one source and narration",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S10",
+      "name": "Machine proposal diagnostics",
+      "acceptance": "Surface uncertain ranges and preserve corrections",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T01",
+      "name": "Synced playback comparison",
+      "acceptance": "Play two linked reviews and verify their matched cues",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T02",
+      "name": "Phone viewing preview",
+      "acceptance": "Inspect both picture and type at intended viewing size",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T03",
+      "name": "Frame-linked notes",
+      "acceptance": "Track a note through an earlier timeline move",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T04",
+      "name": "Full quality range review",
+      "acceptance": "Render a selected range at its intended delivery profile",
+      "status": "partial",
+      "evidence": [
+        "CLI renders a selected range; visual review metadata remains open"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Visual diff",
+      "acceptance": "Locate changed picture and all dependent exports",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T06",
+      "name": "Black freeze and dropout checks",
+      "acceptance": "Detect injected black freeze and dropout defects",
+      "status": "partial",
+      "evidence": [
+        "Synthetic black and silence signal fixture demonstrates black interval detection; freeze and dropout remain open"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "A/V sync verification",
+      "acceptance": "Measure an injected sound offset and pass the aligned control",
+      "status": "partial",
+      "evidence": [
+        "Exact segment sample clock and final direction checks for duration; deliberate introduced sync offset test remains open"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "Version approval",
+      "acceptance": "Approve and render a new revision without inheriting old approval",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T09",
+      "name": "Playback review records",
+      "acceptance": "Record full review findings against exact hash and time",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "T10",
+      "name": "Corrections and regression tracking",
+      "acceptance": "Replay the defect and demonstrate the regression catches it",
+      "status": "partial",
+      "evidence": [
+        "Engineering correction log and regression path; product-level correction entry UI remains open"
+      ]
+    },
+    {
+      "id": "U01",
+      "name": "Range and sequence renders",
+      "acceptance": "Export each supported range type and verify its boundaries",
+      "status": "partial",
+      "evidence": [
+        "Sequence and arbitrary frame range rendering; chapter command and distinct scene workflow remain open"
+      ]
+    },
+    {
+      "id": "U02",
+      "name": "Delivery presets",
+      "acceptance": "Probe actual codec duration geometry and selected streams",
+      "status": "partial",
+      "evidence": [
+        "H.264/AAC output and native canvas control; preset registry remains open"
+      ]
+    },
+    {
+      "id": "U03",
+      "name": "Mezzanine masters",
+      "acceptance": "Open a decoded master for further editing",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "U04",
+      "name": "Alpha and image-sequence export",
+      "acceptance": "Independently composite a rendered alpha plate",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "U05",
+      "name": "Batch exports",
+      "acceptance": "Check each batch output points to the intended revision",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "U06",
+      "name": "Segment cache and resume",
+      "acceptance": "Interrupt and resume against an uninterrupted output",
+      "status": "partial",
+      "evidence": [
+        "Two render segments reused and final hash matched; forced mid-job checkpoint test remains open"
+      ]
+    },
+    {
+      "id": "U07",
+      "name": "Ancillary deliverables",
+      "acceptance": "Verify captions stems notes and chapter filenames together",
+      "status": "partial",
+      "evidence": [
+        "Standalone captions and receipt; full packaging selections remain open"
+      ]
+    },
+    {
+      "id": "U08",
+      "name": "External editorial handoff",
+      "acceptance": "Open the handoff in an independent editor and reconcile gaps",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "U09",
+      "name": "Artifact receipts",
+      "acceptance": "Interrupt artifact finalization and verify prior delivery",
+      "status": "partial",
+      "evidence": [
+        "Receipt and destination protection in fixture; injected disk failure remains open"
+      ]
+    },
+    {
+      "id": "U10",
+      "name": "Destination controls",
+      "acceptance": "Verify destination authorization and successful saved readback",
+      "status": "partial",
+      "evidence": [
+        "Authenticated worker and checked local delivery; Drive destination readback remains open"
+      ]
+    },
+    {
+      "id": "V01",
+      "name": "2,000 qualified layouts",
+      "acceptance": "Count 2000 editable structurally distinct usable layouts",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V02",
+      "name": "2,000 qualified animations",
+      "acceptance": "Count 2000 distinct editable animation behaviors",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V03",
+      "name": "Catalog search",
+      "acceptance": "Find expected results by editorial purpose and supported format",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V04",
+      "name": "Audition in project",
+      "acceptance": "Audition a scene without changing the committed revision",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V05",
+      "name": "Reusable presets",
+      "acceptance": "Reuse a scene and keep instance-level overrides",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V06",
+      "name": "Extension manifests",
+      "acceptance": "Accept supported extensions and reject incompatible schemas",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V07",
+      "name": "Isolated OpenFX",
+      "acceptance": "Isolate a failing approved OpenFX plug-in from project state",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "V08",
+      "name": "Motion adapter qualification",
+      "acceptance": "Verify local motion adapters alone and combined in a scene",
+      "status": "partial",
+      "evidence": [
+        "Real B-Roll Chrome render; additional motion adapters and combinations remain open"
+      ]
+    },
+    {
+      "id": "V09",
+      "name": "Dependency licenses",
+      "acceptance": "Resolve every distributed dependency to a license and source",
+      "status": "partial",
+      "evidence": [
+        "Pinned B-roll npm lock; comprehensive license registry remains open"
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Capability discovery",
+      "acceptance": "Name the unsupported operator and applicable primitives",
+      "status": "partial",
+      "evidence": [
+        "CLI help and worker command registry; per-operator detailed schemas remain open"
+      ]
+    },
+    {
+      "id": "W01",
+      "name": "Portable project packages",
+      "acceptance": "Open a verified package on a second machine",
+      "status": "partial",
+      "evidence": [
+        "Verified portable package reopened on the same Mac; second-machine proof remains open"
+      ]
+    },
+    {
+      "id": "W02",
+      "name": "Atomic autosave",
+      "acceptance": "Recover a consistent project after interrupting an atomic save",
+      "status": "partial",
+      "evidence": [
+        "Explicit revision commits and atomic SQLite transactions; autosave interruption remains open"
+      ]
+    },
+    {
+      "id": "W03",
+      "name": "Project recovery",
+      "acceptance": "Restore prior work and recover newer work separately",
+      "status": "partial",
+      "evidence": [
+        "Prior snapshots, persisted undo and redo; branch recovery UI remains open"
+      ]
+    },
+    {
+      "id": "W04",
+      "name": "Concurrent edits",
+      "acceptance": "Reject a stale write and preserve its proposed edit",
+      "status": "verified-local",
+      "evidence": [
+        "Concurrent stores and atomic edit rejection"
+      ]
+    },
+    {
+      "id": "W05",
+      "name": "Source and revision history",
+      "acceptance": "Trace delivered frame to verified source and effect revision",
+      "status": "partial",
+      "evidence": [
+        "Export receipt preserves sequence, revision, range and hash; per-frame source lineage remains open"
+      ]
+    },
+    {
+      "id": "W06",
+      "name": "Scratch and cache lifecycle",
+      "acceptance": "Evict only eligible derived cache assets during pressure",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "W07",
+      "name": "Disk budget preflight",
+      "acceptance": "Estimate storage before heavy work and report insufficient capacity",
+      "status": "partial",
+      "evidence": [
+        "Free-space check before render; measured capacity model remains open"
+      ]
+    },
+    {
+      "id": "W08",
+      "name": "Backup and restore",
+      "acceptance": "Restore a timestamped backup against its recorded hashes",
+      "status": "partial",
+      "evidence": [
+        "Portable readback and verified media copy; timestamped recovery drill remains open"
+      ]
+    },
+    {
+      "id": "W09",
+      "name": "Drive and sync state",
+      "acceptance": "Report local Drive save and sync state independently",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "W10",
+      "name": "Schema migrations",
+      "acceptance": "Open migrated copy and retain a verified rollback path",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "X01",
+      "name": "Capability endpoint",
+      "acceptance": "Query the worker and compare declared and executable commands",
+      "status": "partial",
+      "evidence": [
+        "Authenticated capabilities endpoint lists worker operations; full typed discovery remains open"
+      ]
+    },
+    {
+      "id": "X02",
+      "name": "UI and CLI equivalence",
+      "acceptance": "Perform equivalent UI and CLI edits and compare project output",
+      "status": "partial",
+      "evidence": [
+        "Desktop and CLI share commands and graph; direct corresponding UI playback test remains open"
+      ]
+    },
+    {
+      "id": "X03",
+      "name": "Mac Studio pairing",
+      "acceptance": "Produce a proof artifact from the Mac Studio in this chat",
+      "status": "partial",
+      "evidence": [
+        "Mac Studio SSH port reached over Tailscale, account authentication rejected; no deployed worker"
+      ]
+    },
+    {
+      "id": "X04",
+      "name": "Project-scoped credentials",
+      "acceptance": "Require project-scoped access and prove revocation",
+      "status": "verified-local",
+      "evidence": [
+        "Project-scoped authenticated loopback smoke, denied outside scope, token rotation"
+      ]
+    },
+    {
+      "id": "X05",
+      "name": "Asset transfer and reuse",
+      "acceptance": "Resume transfer and verify deduplication by content hash",
+      "status": "partial",
+      "evidence": [
+        "32 MiB bound and verified media upload implemented; resumable transfer remains open"
+      ]
+    },
+    {
+      "id": "X06",
+      "name": "Revision-pinned jobs",
+      "acceptance": "Change live revision during render and verify original output",
+      "status": "partial",
+      "evidence": [
+        "Worker resolves immutable submitted revision; concurrent live-edit export proof still open"
+      ]
+    },
+    {
+      "id": "X07",
+      "name": "Idempotent submission",
+      "acceptance": "Repeat the ID and observe a single job",
+      "status": "verified-local",
+      "evidence": [
+        "Worker smoke, identical retry and conflicting ID"
+      ]
+    },
+    {
+      "id": "X08",
+      "name": "Queue and cancellation",
+      "acceptance": "Cancel queued and active work with no partial delivery",
+      "status": "partial",
+      "evidence": [
+        "Queued cancellation and pre-canceled render tests; active real worker cancellation acceptance remains open"
+      ]
+    },
+    {
+      "id": "X09",
+      "name": "Reconnect and resume",
+      "acceptance": "Reconnect and recover output or restart progress",
+      "status": "partial",
+      "evidence": [
+        "Worker restart and result re-download after completion; interrupted live render acceptance remains open"
+      ]
+    },
+    {
+      "id": "X10",
+      "name": "Artifact retrieval",
+      "acceptance": "Fetch and independently verify the received media hash",
+      "status": "verified-local",
+      "evidence": [
+        "Worker smoke, artifact SHA256 compared on download after worker restart"
+      ]
+    },
+    {
+      "id": "Y01",
+      "name": "Frame and sample accuracy",
+      "acceptance": "Verify marked frames and sample channels across mixed timebases",
+      "status": "partial",
+      "evidence": [
+        "350 decoded frames and rational 48 kHz segment clock; detailed source mapping stress remains open"
+      ]
+    },
+    {
+      "id": "Y02",
+      "name": "Preview and export parity",
+      "acceptance": "Compare proof frames to independently decoded final output",
+      "status": "partial",
+      "evidence": [
+        "Same renderer and graph for preview and MP4; calibrated parity fixture remains open"
+      ]
+    },
+    {
+      "id": "Y03",
+      "name": "Playback performance",
+      "acceptance": "Measure playback drops and warm seek latency on Studio",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Y04",
+      "name": "Dependency-aware rerendering",
+      "acceptance": "Change a node and observe only dependent rerenders",
+      "status": "partial",
+      "evidence": [
+        "Identical segment reuse tested; one-node cache invalidation acceptance remains open"
+      ]
+    },
+    {
+      "id": "Y05",
+      "name": "Resource limits",
+      "acceptance": "Force storage memory and execution limits and recover cleanly",
+      "status": "partial",
+      "evidence": [
+        "Storage limits and 32 MiB transfer cap; GPU/worker resource envelopes remain open"
+      ]
+    },
+    {
+      "id": "Y06",
+      "name": "Hardware and software encoding",
+      "acceptance": "Compare verified software and hardware encodes on the target",
+      "status": "partial",
+      "evidence": [
+        "Hardware and software encode capability smoke on development Mac; target Studio qualification remains open"
+      ]
+    },
+    {
+      "id": "Y07",
+      "name": "Worker crash recovery",
+      "acceptance": "Crash an adapter or worker and preserve editability and recovery",
+      "status": "partial",
+      "evidence": [
+        "Restart and retained jobs tested; external adapter crash isolation remains open"
+      ]
+    },
+    {
+      "id": "Y08",
+      "name": "Diagnostics",
+      "acceptance": "Identify precise failure steps and retain receipts",
+      "status": "partial",
+      "evidence": [
+        "Typed errors and receipts; full false-result challenge set remains open"
+      ]
+    },
+    {
+      "id": "Y09",
+      "name": "90-minute qualification",
+      "acceptance": "Recover 135000 frame feature-length output with valid joins",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "Y10",
+      "name": "Clean install and production run",
+      "acceptance": "Install on a fresh target and complete an actual production",
+      "status": "partial",
+      "evidence": [
+        "Ad-hoc signed build and native app packaging on development Mac; proof on a clean Mac Studio remains open"
+      ]
+    }
+  ]
+}

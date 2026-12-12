@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+.DS_Store
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.mov
+*.mp4
+*.wav
+*.bundle.json
+.env

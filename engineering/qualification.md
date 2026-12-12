@@ -1,0 +1,31 @@
+# Qualification
+
+## Reproduce the current checks
+
+A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and run the checks. Use `scripts/build-app.sh` for the application bundle and the CLI. Build `video-engine-check` from the Swift package and run it directly. This executable avoids reliance on XCTest on machines with standalone Apple developer tools.
+
+- Run `video-engine-check` for revision round-trip, undo and redo, same-project concurrent writers, atomic edit rejection, track locks, variant independence, split and ripple, audio sample arithmetic, caption text, B-roll JSON round-trip, cancellation, and end-to-end software export and cache checks.
+- Run `python3 scripts/worker-smoke.py /path/to/video-engine` for the live authenticated loopback worker. It uses a disposable project, local random credential, replay, stale-base rejection, cancel, restart, scope, and downloaded hash checks.
+- Use the supplied B-Roll Studio archive as an explicit local dependency. Install the pinned adapter with `npm ci --prefix Adapters/Broll`. Store the actual supplied archive in private project storage. Set `VIDEO_ENGINE_BROLL_RUNNER` to the absolute adapter entry and `VIDEO_ENGINE_BROLL_ARCHIVE` to the approved ZIP path. Render a JSON scene from the archive and verify decoded frame count and visible state changes.
+- Use the exact binary and actual runtime surface when testing ownership, concurrency, rendering, playback, and cancellation. Current checks use purpose-built synthetic assets and the supplied labeled screen simulation. They use zero HeyGen credits.
+
+## Evidence levels
+
+| State | Required evidence |
+| --- | --- |
+| Planned | Defined capability and acceptance checkpoint. |
+| Partial | A working subset or implementation with required coverage still open. |
+| Verified local | The stated feature passed its complete intended local acceptance without representing remote deployment. |
+| Verified Studio | Proven with the released worker, from the chat-side client, on the enrolled Mac Studio. |
+
+Keep a test corpus for frame timing, color and audio, capture, editorial speech, compositing, project failures, and full productions. Include deliberately wrong results to prove the tests detect real defects. Binary integrity, visual judgment, and remote host proof are independent.
+
+## Release gates
+
+1. Pin a release candidate. Check that the native app, CLI, and worker use the same project and command contracts.
+2. Run the focused tests for every capability ID. Require separate evidence for effect quality, editorial judgment, authoring usability, and faithful output interchange. Measure known position and timing with fixtures and inspect actual renders in motion.
+3. Run feature combinations on different full productions, including a short with evidence-driven motion, a two-person cut, a lesson, a chaptered presentation, and a connected clip set. Watch both delivered formats where relevant. Test unfamiliar creative directions, with revisions through the installed engine.
+4. Prove remote scope, access, replay, cancellation, transport, and restart from the actual operator host. Verify remote artifacts independently. Keep the real Studio enrollment separate from a loopback fixture.
+5. Run a 90-minute 1080p25 project with eight picture and eight sound tracks, transitions, edits, graphics, captions, and VFX. Decode all 135,000 frames, check A/V synchronization across chapters, and interrupt and resume. Use a separate 4K and 10-bit finishing exercise.
+6. Qualify 2,000 distinct editable layouts and 2,000 distinct editable animations by structural differences, semantic use, source and license records, editable controls, renders, and family motion review. Color, text, and aspect changes do not increase those counts.
+7. Verify an installable build on the target Mac with the UI and worker. Report exact coverage and failed checks before calling a capability complete.
