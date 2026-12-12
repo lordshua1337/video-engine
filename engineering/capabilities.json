@@ -1548,9 +1548,9 @@
       "id": "U06",
       "name": "Segment cache and resume",
       "acceptance": "Interrupt and resume against an uninterrupted output",
-      "status": "partial",
+      "status": "verified-local",
       "evidence": [
-        "Two render segments reused and final hash matched; forced mid-job checkpoint test remains open"
+        "A forced mid-job CLI interruption preserved one complete segment. The resumed 90-second proxy reused it and matched the uninterrupted export SHA-256, 2250 decoded frames, and 4320000 timeline audio samples. Worker recovery and feature-length scale have separate tests."
       ]
     },
     {
