@@ -4,6 +4,8 @@ Native Mac editing workspace, revisioned project engine, and operator-controlled
 
 Check the [capability registry](engineering/capabilities.json) for the scope and status of the full studio. [Engineering architecture](engineering/architecture.md), [qualification and release gates](engineering/qualification.md), and [the correction log](engineering/corrections.md) govern continuing development.
 
+Use the [video editing guide](engineering/video-editing-guide.md) for dialogue pacing, pronunciation review, picture coverage, captions, and export checks. The [research notes](engineering/video-editing-research.md) link to the sources and summarize their application.
+
 ## Get a local build
 
 Requires macOS 14 or later, Apple developer tools, and a current FFmpeg build with `ffprobe`, `libx264` and AAC. From this checkout:

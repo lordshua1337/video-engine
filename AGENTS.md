@@ -2,6 +2,8 @@
 
 Read [architecture](engineering/architecture.md), the relevant entries in [capabilities](engineering/capabilities.json), [qualification](engineering/qualification.md), and [corrections](engineering/corrections.md) before changing or operating the affected surface. Use the authorized production source register for user-specific material. Keep source and media identity, scope, time base, provenance, and revisions explicit.
 
+Before editing or reviewing a cut, read the [video editing guide](engineering/video-editing-guide.md). Keep the picture moving through dialogue pauses. Review all cuts from the batch, flag takes that need an owner reshoot decision, and continue with the next edit.
+
 1. Answer Josh directly when he speaks. When reporting what you understood, enumerate every substantive point in detail. Distinguish what Josh said, what you inferred, and what still needs evidence. Apply this to future tasks and handoffs.
 2. Josh gives creative direction. The agent remains the operator. Useful production capabilities must exist in the installed studio and its operator interface. Verify edits through that interface and keep the project editable.
 3. Build from current verified tools and source contracts. Feature breadth and integration matter. Read the relevant repository instructions, supplied references, and recorded corrections before starting work. Reuse editing primitives without reusing creative treatments by default.
