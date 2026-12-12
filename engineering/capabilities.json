@@ -1127,8 +1127,10 @@
       "id": "P01",
       "name": "Timed transcription",
       "acceptance": "Compare word text and timestamps to a marked read",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "Local whisper.cpp CPU inferred a scratch read, emitted timecoded segments with source and model hashes, and rendered caption edits from the result. Word-level timing qualification remains open."
+      ]
     },
     {
       "id": "P02",
@@ -1291,8 +1293,10 @@
       "id": "R03",
       "name": "Word timing",
       "acceptance": "Check word emphasis timing against known speech",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "Source-verified transcript segments map into editable caption ranges. Within-segment breaks are proportional, pending word-level timing."
+      ]
     },
     {
       "id": "R04",
@@ -1349,8 +1353,10 @@
       "id": "S01",
       "name": "Content search",
       "acceptance": "Find known spoken and visual passages by their time ranges",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "Local spoken search found a known phrase and the cross-segment test passed. Visual search remains open."
+      ]
     },
     {
       "id": "S02",
@@ -1901,8 +1907,10 @@
       "id": "Y09",
       "name": "90-minute qualification",
       "acceptance": "Recover 135000 frame feature-length output with valid joins",
-      "status": "planned",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "90-second eight-video/eight-audio/nine-chapter proxy stress render decoded 2,250 frames and 4,320,000 tracked mix samples on development Mac. The 90-minute Mac Studio acceptance run is open."
+      ]
     },
     {
       "id": "Y10",

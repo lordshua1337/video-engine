@@ -22,9 +22,16 @@ public enum MediaTools {
     @discardableResult
     public static func run(_ name: String, _ args: [String], cwd: URL? = nil,
                            monitor: RenderControl? = nil) throws -> Data {
+        try run(executable(name), args, cwd: cwd, monitor: monitor)
+    }
+
+    @discardableResult
+    static func run(_ binary: URL, _ args: [String], cwd: URL? = nil,
+                    monitor: RenderControl? = nil) throws -> Data {
         try monitor?.check()
+        let name = binary.lastPathComponent
         let process = Process()
-        process.executableURL = try executable(name)
+        process.executableURL = binary
         process.arguments = args
         process.currentDirectoryURL = cwd
         process.standardInput = FileHandle.nullDevice

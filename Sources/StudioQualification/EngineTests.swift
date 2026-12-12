@@ -141,6 +141,31 @@ final class EngineTests {
         XCTAssertEqual(try store.read().revision, base)
     }
 
+    func testPhraseSearchAndSourceAnchoredCaptions() throws {
+        var sequence = EngineCore.Sequence("Transcript")
+        let audio = sequence.tracks[2].id
+        let captions = sequence.tracks[3].id
+        let source = String(repeating: "b", count: 64)
+        let item = Clip(track: audio, asset: source, start: 100, duration: 75, source: 1, playbackRate: 2)
+        sequence.clips.append(item)
+        let result = Transcript(sourceSHA256: source, modelSHA256: "fixture", binarySHA256: "fixture", language: "en",
+                                segments: [SpeechSegment(startMilliseconds: 0, endMilliseconds: 2000, text: "The payment"),
+                                           SpeechSegment(startMilliseconds: 2000, endMilliseconds: 4000, text: "Control paused.")])
+        let found = try result.matches("PAYMENT control")
+        XCTAssertEqual(found.first?.endMilliseconds, 4000)
+        XCTAssertEqual(found.first?.startMilliseconds, 0)
+        XCTAssertEqual(try result.matches("cash"), [])
+        let edits = try result.captionEdits(in: sequence, from: item.id, to: captions)
+        XCTAssertEqual(edits.count, 2)
+        for (edit, expected) in zip(edits, [100, 113]) {
+            if case let .insert(_, caption) = edit { XCTAssertEqual(caption.start, expected) }
+            else { XCTFail("Expected a caption insert.") }
+        }
+        XCTAssertThrowsError(try result.captionEdits(in: sequence, from: UUID(), to: captions))
+    }
+
+    private func XCTFail(_ description: String) { failures.append(description) }
+
     func testBrollScenePersistsOriginalJSON() throws {
         let root = try temporary()
         let project = try Store(root.appendingPathComponent("store"), create: Project("Screen"))
@@ -210,6 +235,7 @@ struct Qualification {
             checks.run("Split, ripple and captions", checks.testSplitAndRippleMoveTimelineCues),
             checks.run("Exact segment sample clock", checks.testRateSampleClockAcrossSegmentsHasNoRoundingLoss),
             checks.run("Overlap and placement rejection", checks.testValidationRejectsOverlappingPictureTitlesAndInvalidRect),
+            checks.run("Phrase search and source-anchored captions", checks.testPhraseSearchAndSourceAnchoredCaptions),
             checks.run("B-roll JSON round-trip", checks.testBrollScenePersistsOriginalJSON),
             checks.run("Dual render, cache, and portable project", checks.testFixturePackageAndRenderWithCache),
             checks.run("Canceled render creates no delivery", checks.testCancelDoesNotDeliverAnArtifact),

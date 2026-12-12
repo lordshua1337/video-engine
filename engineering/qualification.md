@@ -9,11 +9,16 @@ A tested Mac with Swift 5.10 or later and FFmpeg on PATH can build the app and r
 - Use the supplied B-Roll Studio archive as an explicit local dependency. Install the pinned adapter with `npm ci --prefix Adapters/Broll`. Store the actual supplied archive in private project storage. Set `VIDEO_ENGINE_BROLL_RUNNER` to the absolute adapter entry and `VIDEO_ENGINE_BROLL_ARCHIVE` to the approved ZIP path. Render a JSON scene from the archive and verify decoded frame count and visible state changes.
 - Use the exact binary and actual runtime surface when testing ownership, concurrency, rendering, playback, and cancellation. Current checks use purpose-built synthetic assets and the supplied labeled screen simulation. They use zero HeyGen credits.
 
+- Run `scripts/qualify-speech.py ENGINE WHISPER_CLI MODEL` to process a synthetic local read from audio through transcription, phrase search, editable caption creation, and video output. The current qualification uses whisper.cpp v1.7.6 CPU mode and tiny.en. The recorded model SHA-256 is `921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f`.
+- Run `scripts/stress-fixture.py ENGINE DESTINATION --seconds 90` for a multitrack endurance run. The script supports `--seconds 5400 --full` for target-machine exercises. A repeated technical fixture alone is insufficient for the full production gate.
+
 ## Observed milestone proof
 
 - The first native preview exposed a crash after the export had already succeeded. The revised AVFoundation frame view was exercised in the ad-hoc signed QA build. Open Test Project rendered 350 frames, the native playhead advanced, Add Marker committed a new revision, and Undo restored the reviewed preview revision.
 - The revised supplied refund scene rendered a nine-second 1080×1080 ProRes plate that decoded to 225 frames. The late frame showed the request blocked, routed to Ops, and zero paid while awaiting review.
 - A separate end-to-end synthetic narration fixture produced editable landscape and portrait sequences using the actual B-roll plate. Each 54.96-second preview decoded to 1,374 frames. It used local scratch narration. This establishes the tested assembly path and is not the planned 60–90-second creative acceptance piece.
+- Local whisper.cpp v1.7.6 inferred a timed transcript for scratch speech. The checked spoken phrase resolved to the right segment, linked caption clips started at the selected audio position, and the fixture with captions rendered and decoded.
+- A distinct 90-second software proxy stress fixture exercised eight video and eight audio tracks across nine chapters. It decoded 2,250 frames, accounted for 4,320,000 audio samples, and rendered in 38.3 seconds on the development Mac. This is separate from feature-length and live Studio qualification.
 - The authenticated loopback run verified project scope, replay, queued cancellation, conflict, restart, artifact hashes, and token rotation. The Mac Studio's SSH port responded over Tailscale, but the available login was denied. The live target worker is pending.
 
 ## Evidence levels

@@ -35,7 +35,13 @@ Use a fresh path for each output. `edit` accepts a JSON array of revision-checke
 ]
 ```
 
-Run it with `video-engine edit PROJECT BASE edit.json --label "Set production notes"`. The Swift types in `EngineCore` define the other command bodies and validate references, edits, and timing. Assets are hashed on import and checked on render. Current output is H.264/AAC with the selected canvas, frame rate, and a decoded-frame and sync receipt. The analysis command reports black and silent signal intervals. It does not infer speech, intent or pacing.
+Run it with `video-engine edit PROJECT BASE edit.json --label "Set production notes"`. The Swift types in `EngineCore` define the other command bodies and validate references, edits, and timing. Assets are hashed on import and checked on render. Current output is H.264/AAC with the selected canvas, frame rate, and a decoded-frame and sync receipt. The signal analysis command reports black and silent intervals. The separate local speech adapter can find spoken phrases and turn selected dialogue into editable caption clips. It works with an explicitly configured, trusted Whisper CLI and model. Segment timings come from the model; line breaks within each segment use proportional timing and remain editable.
+
+```sh
+video-engine transcribe INPUT.wav /path/to/whisper-cli /path/to/model.bin /private/tmp/transcript.json
+video-engine find-phrase /private/tmp/transcript.json "the evidence"
+video-engine captions-from PROJECT SEQUENCE AUDIO_CLIP_ID /private/tmp/transcript.json CAPTION_TRACK_ID
+```
 
 ## Worker and remote operation
 

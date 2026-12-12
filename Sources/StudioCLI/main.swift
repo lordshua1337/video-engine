@@ -55,6 +55,9 @@ func runStudioCLI() async throws {
         package PROJECT DESTINATION [--revision NUMBER]
         captions PROJECT SEQUENCE DESTINATION.srt
         analyze MEDIA
+        transcribe MEDIA WHISPER_CLI MODEL DESTINATION.json [--language en]
+        find-phrase TRANSCRIPT.json "spoken phrase"
+        captions-from PROJECT SEQUENCE AUDIO_CLIP_ID TRANSCRIPT.json CAPTION_TRACK_ID [--base NUMBER]
         render PROJECT SEQUENCE DESTINATION.mp4 [--revision NUMBER] [--from FRAME] [--to FRAME]
                [--proxy] [--hardware] [--scratch DIRECTORY]
         broll-import PROJECT CONFIG.json NAME
@@ -97,6 +100,27 @@ func runStudioCLI() async throws {
         let snapshot = try store.read(revision: revision)
         try Packages.write(store: store, snapshot: snapshot, destination: input.url(2, "package destination"))
         try emit(snapshot)
+    case "captions-from":
+        let store = try input.store()
+        let current = try store.read()
+        let sequence = try select(input.at(2, "sequence"), from: current)
+        guard let clip = UUID(uuidString: try input.at(3, "audio clip ID")),
+              let track = UUID(uuidString: try input.at(5, "caption track ID")) else {
+            throw StudioError.invalid("Use the audio clip and caption track UUIDs from inspect.")
+        }
+        let transcript = try StudioJSON.decode(Transcript.self, from: Data(contentsOf: input.url(4, "transcript")))
+        let base = try input.option("--base").map { Int64(try input.int($0)) } ?? current.revision
+        let edits = try transcript.captionEdits(in: sequence, from: clip, to: track)
+        try emit(store.apply(edits, base: base, label: "Create editable captions from transcript"))
+    case "transcribe":
+        let result = try Speech.transcribe(input.url(1, "media"), executable: input.url(2, "Whisper executable"),
+                                           model: input.url(3, "model"), language: input.option("--language") ?? "en")
+        let path = try input.url(4, "transcript output")
+        try StudioJSON.encode(result).write(to: path, options: .withoutOverwriting)
+        try emit(["output": path.path, "segments": String(result.segments.count)])
+    case "find-phrase":
+        let transcript = try StudioJSON.decode(Transcript.self, from: Data(contentsOf: input.url(1, "transcript")))
+        try emit(transcript.matches(input.at(2, "spoken phrase")))
     case "analyze":
         try emit(Analysis.signals(input.url(1, "media")))
     case "captions":
